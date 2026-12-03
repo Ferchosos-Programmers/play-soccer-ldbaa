@@ -38,6 +38,7 @@
     <script src="js/global-swal-patch.js"></script>
     <script src="js/pwa-installer.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
 
     <style>
       .jornada-card-elite {
@@ -4711,6 +4712,7 @@
         currentTeamCategory = category;
         selectedPlayerForPreview = null;
         dorsalSearchQuery = "";
+        masterScannedState = { step: "camera", name: "", previewDataUrl: "", errorMsg: "" };
 
         const isSubstitution =
           inputElement?.closest("tbody")?.id?.includes("Cambios") || false;
@@ -4737,6 +4739,10 @@
                   </div>
               `;
           document.body.appendChild(modalEl);
+          modalEl.addEventListener("hidden.bs.modal", () => {
+            if (typeof stopMasterCamera === "function") stopMasterCamera();
+            masterScannedState = { step: "camera", name: "", previewDataUrl: "", errorMsg: "" };
+          });
         } else {
           const dlg = modalEl.querySelector(".modal-dialog");
           if (dlg) {
@@ -4828,9 +4834,20 @@
               );
             }
 
-            // Si el modal sigue abierto, refrescar la vista reactivamente
+            // Si el modal sigue abierto, refrescar la vista reactivamente (sin reiniciar cámara en MASTER sin inscritos)
             const modalInstance = bootstrap.Modal.getInstance(modalEl);
             if (modalInstance && currentTeamName === teamName) {
+              if (
+                typeof isMasterCategoryMode === "function" &&
+                isMasterCategoryMode() &&
+                (!players || players.length === 0)
+              ) {
+                const badgeEl = document.getElementById("masterRosterCountBadge");
+                if (badgeEl) {
+                  badgeEl.textContent = `Cédula MASTER (${currentTeamCategory || "MASTER"})`;
+                }
+                return;
+              }
               const currentInp = document.getElementById("dorsalSearchInput");
               const val = currentInp?.value || dorsalSearchQuery;
               if (val && val.trim()) {
@@ -5023,6 +5040,332 @@
         return "SIN NOMBRE";
       }
 
+      let masterCameraStream = null;
+      let masterScannedState = {
+        step: "camera", // "camera" | "processing" | "confirm"
+        name: "",
+        previewDataUrl: "",
+        errorMsg: "",
+      };
+
+      function isMasterCategoryMode() {
+        const catStr = String(
+          currentTeamCategory || window.currentMatchOpened?._cat || "",
+        )
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toUpperCase();
+        return catStr.includes("MASTER") && currentTeamPlayersList.length === 0;
+      }
+
+      function stopMasterCamera() {
+        if (masterCameraStream) {
+          try {
+            masterCameraStream.getTracks().forEach((t) => t.stop());
+          } catch (e) {}
+          masterCameraStream = null;
+        }
+        const video = document.getElementById("masterCameraVideo");
+        if (video) video.srcObject = null;
+      }
+
+      async function startMasterCamera() {
+        stopMasterCamera();
+        const video = document.getElementById("masterCameraVideo");
+        const statusEl = document.getElementById("masterCameraStatus");
+        if (!video) return;
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          if (statusEl) {
+            statusEl.innerHTML = `<span class="text-warning"><i class="fas fa-exclamation-triangle me-1"></i> Cámara directa no disponible aquí. Usa el botón <b>"Tomar / Subir Foto"</b> o escribe el nombre manualmente.</span>`;
+          }
+          return;
+        }
+
+        try {
+          masterCameraStream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              facingMode: { ideal: "environment" },
+              width: { ideal: 1280 },
+              height: { ideal: 720 },
+            },
+            audio: false,
+          });
+          video.srcObject = masterCameraStream;
+          await video.play().catch(() => {});
+          if (statusEl) {
+            statusEl.innerHTML = `<span class="text-success"><i class="fas fa-camera me-1"></i> Cámara activa. Enfoca los <b>Nombres y Apellidos</b> de la cédula y presiona Capturar.</span>`;
+          }
+        } catch (err) {
+          console.warn("No se pudo abrir cámara trasera:", err);
+          if (statusEl) {
+            statusEl.innerHTML = `<span class="text-warning"><i class="fas fa-lock me-1"></i> No se pudo abrir la cámara automática (${err.name || "permiso"}). Usa <b>"Tomar / Subir Foto"</b> o ingresa el nombre abajo.</span>`;
+          }
+        }
+      }
+
+      function extractOneNameOneLastNameFromCedula(rawText) {
+        if (!rawText) return "";
+        const cleanLines = rawText
+          .split(/\r?\n/)
+          .map((l) =>
+            l
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "")
+              .toUpperCase()
+              .replace(/[^A-ZÑ\s]/g, " ")
+              .replace(/\s+/g, " ")
+              .trim(),
+          )
+          .filter((l) => l.length >= 3);
+
+        const stopWords = new Set([
+          "REPUBLICA",
+          "DEL",
+          "ECUADOR",
+          "DIRECCION",
+          "GENERAL",
+          "REGISTRO",
+          "CIVIL",
+          "IDENTIFICACION",
+          "CEDULACION",
+          "CEDULA",
+          "CIUDADANIA",
+          "IDENTIDAD",
+          "NACIONALIDAD",
+          "ECUATORIANA",
+          "LUGAR",
+          "NACIMIENTO",
+          "FECHA",
+          "EXPEDICION",
+          "EXPIRACION",
+          "ESTADO",
+          "SOLTERO",
+          "SOLTERA",
+          "CASADO",
+          "CASADA",
+          "DIVORCIADO",
+          "DIVORCIADA",
+          "VIUDO",
+          "VIUDA",
+          "UNION",
+          "LIBRE",
+          "SEXO",
+          "HOMBRE",
+          "MUJER",
+          "MASCULINO",
+          "FEMENINO",
+          "INSTRUCCION",
+          "PROFESION",
+          "OCUPACION",
+          "DONANTE",
+          "CONDICION",
+          "CIUDADANO",
+          "APELLIDOS",
+          "NOMBRES",
+          "NOMBRE",
+          "APELLIDO",
+          "FIRMA",
+          "HUELLA",
+          "CODIGO",
+          "DACTILAR",
+          "NUI",
+          "NUIT",
+          "PADRE",
+          "MADRE",
+          "CONYUGE",
+          "PICHINCHA",
+          "QUITO",
+          "GUAYAS",
+          "GUAYAQUIL",
+          "AZUAY",
+          "CUENCA",
+          "MANABI",
+          "EL",
+          "LA",
+          "LOS",
+          "LAS",
+          "DE",
+          "Y",
+          "NO",
+          "SI",
+        ]);
+
+        const filterNameWords = (line) =>
+          line
+            .split(" ")
+            .map((w) => w.trim())
+            .filter((w) => w.length >= 2 && !stopWords.has(w));
+
+        // 1. Buscar etiquetas explícitas APELLIDOS / NOMBRES
+        let foundApellidos = [];
+        let foundNombres = [];
+        for (let i = 0; i < cleanLines.length; i++) {
+          const ln = cleanLines[i];
+          if (ln.includes("APELLIDOS") && ln.includes("NOMBRES")) {
+            const next1 = filterNameWords(cleanLines[i + 1] || "");
+            const next2 = filterNameWords(cleanLines[i + 2] || "");
+            const combined = [...next1, ...next2];
+            if (combined.length >= 4) {
+              return `${combined[2]} ${combined[0]}`;
+            }
+            if (combined.length >= 2) {
+              return `${combined[combined.length - 1]} ${combined[0]}`;
+            }
+          }
+          if (ln === "APELLIDOS" || ln.startsWith("APELLIDOS ")) {
+            const inline = filterNameWords(ln.replace(/^APELLIDOS\s*/, ""));
+            const next = filterNameWords(cleanLines[i + 1] || "");
+            foundApellidos = inline.length > 0 ? inline : next;
+          }
+          if (ln === "NOMBRES" || ln.startsWith("NOMBRES ")) {
+            const inline = filterNameWords(ln.replace(/^NOMBRES\s*/, ""));
+            const next = filterNameWords(cleanLines[i + 1] || "");
+            foundNombres = inline.length > 0 ? inline : next;
+          }
+        }
+
+        if (foundNombres.length > 0 && foundApellidos.length > 0) {
+          return `${foundNombres[0]} ${foundApellidos[0]}`;
+        }
+
+        // 2. Heurística por líneas limpias en mayúsculas (cédula clásica / moderna)
+        const candidateLines = cleanLines
+          .map(filterNameWords)
+          .filter((words) => words.length >= 2 && words.length <= 4);
+
+        if (candidateLines.length >= 2) {
+          // Línea 1 suele ser Apellidos (2 palabras) y Línea 2 Nombres (2 palabras)
+          const ap = candidateLines[0][0];
+          const nom = candidateLines[1][0];
+          return `${nom} ${ap}`;
+        }
+        if (candidateLines.length === 1) {
+          const w = candidateLines[0];
+          if (w.length >= 3) return `${w[2]} ${w[0]}`;
+          return `${w[0]} ${w[1]}`;
+        }
+
+        return "";
+      }
+
+      async function ensureTesseractLoaded() {
+        if (window.Tesseract) return window.Tesseract;
+        await new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+          s.onload = resolve;
+          s.onerror = () => reject(new Error("No se pudo cargar el lector OCR"));
+          document.head.appendChild(s);
+        });
+        return window.Tesseract;
+      }
+
+      async function processMasterCedulaCanvas(canvas) {
+        masterScannedState.step = "processing";
+        masterScannedState.previewDataUrl = canvas.toDataURL("image/jpeg", 0.85);
+        masterScannedState.errorMsg = "";
+        stopMasterCamera();
+        renderPlayerSelectionView();
+
+        let detectedName = "";
+        let ocrError = "";
+        try {
+          const TesseractLib = await ensureTesseractLoaded();
+          // Preprocesar a escala de grises con alto contraste para mejorar lectura en cédula
+          const ctx = canvas.getContext("2d");
+          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const d = imgData.data;
+          for (let i = 0; i < d.length; i += 4) {
+            const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+            const boosted = Math.min(255, Math.max(0, (gray - 128) * 1.35 + 128));
+            d[i] = d[i + 1] = d[i + 2] = boosted;
+          }
+          ctx.putImageData(imgData, 0, 0);
+
+          const result = await TesseractLib.recognize(canvas, "spa");
+          detectedName = extractOneNameOneLastNameFromCedula(result?.data?.text || "");
+        } catch (err) {
+          console.warn("OCR cédula error:", err);
+          ocrError = "No se pudo leer automáticamente la cédula; escribe o corrige el Nombre y Apellido.";
+        }
+
+        masterScannedState.step = "confirm";
+        masterScannedState.name = detectedName;
+        masterScannedState.errorMsg = !detectedName
+          ? ocrError || "No se detectó claro el nombre por reflejo/enfoque. Escríbelo abajo o toma otra foto."
+          : "";
+        renderPlayerSelectionView();
+
+        setTimeout(() => {
+          const dorsalInp = document.getElementById("masterCapturedDorsalInput");
+          const nameInp = document.getElementById("masterCapturedNameInput");
+          if (detectedName && dorsalInp) {
+            dorsalInp.focus();
+          } else if (nameInp) {
+            nameInp.focus();
+          }
+        }, 80);
+      }
+
+      window.captureMasterCedula = function () {
+        const video = document.getElementById("masterCameraVideo");
+        if (!video || !video.videoWidth) {
+          document.getElementById("masterCedulaFileInput")?.click();
+          return;
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+        processMasterCedulaCanvas(canvas);
+      };
+
+      window.handleMasterCedulaFile = function (input) {
+        const file = input?.files?.[0];
+        if (!file) return;
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          const maxW = 1280;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          URL.revokeObjectURL(url);
+          processMasterCedulaCanvas(canvas);
+        };
+        img.src = url;
+      };
+
+      window.retakeMasterCedula = function () {
+        masterScannedState = { step: "camera", name: "", previewDataUrl: "", errorMsg: "" };
+        renderPlayerSelectionView();
+      };
+
+      window.enterMasterManualMode = function () {
+        stopMasterCamera();
+        masterScannedState = { step: "confirm", name: "", previewDataUrl: "", errorMsg: "" };
+        renderPlayerSelectionView();
+        setTimeout(() => document.getElementById("masterCapturedNameInput")?.focus(), 60);
+      };
+
+      window.confirmMasterScannedPlayer = function () {
+        const nameVal = (document.getElementById("masterCapturedNameInput")?.value || "").trim().toUpperCase();
+        const dorsalVal = (document.getElementById("masterCapturedDorsalInput")?.value || "").trim();
+        if (!nameVal) {
+          document.getElementById("masterCapturedNameInput")?.focus();
+          return;
+        }
+        if (!dorsalVal) {
+          document.getElementById("masterCapturedDorsalInput")?.focus();
+          return;
+        }
+        masterScannedState = { step: "camera", name: "", previewDataUrl: "", errorMsg: "" };
+        selectPlayer(nameVal, dorsalVal);
+      };
+
       function renderPlayerSelectionView(lastAddedMessage = "") {
         const modalBody = document.getElementById("playerSelectorBody");
         if (!modalBody) return;
@@ -5034,6 +5377,110 @@
         if (dlg) {
           dlg.style.maxWidth = "640px";
           dlg.style.width = "";
+        }
+
+        if (isMasterCategoryMode()) {
+          const stepBanner =
+            masterScannedState.step === "confirm"
+              ? masterScannedState.name
+                ? `<div class="alert alert-success py-2.5 px-3 mb-3 rounded-4 fw-bold text-center" style="background: rgba(46,204,113,0.18); border: 1.5px solid #2ecc71; color: #fff;">
+                     <i class="fas fa-id-card me-1 text-success"></i> ¡Se agregó el nombre y apellido: <span class="text-warning">${masterScannedState.name}</span>!
+                     <div class="small fw-normal text-white-50 mt-1">Ahora ingresa el <b>número de camiseta (dorsal)</b> para guardar.</div>
+                   </div>`
+                : `<div class="alert alert-warning py-2 px-3 mb-3 rounded-4 fw-bold text-center small">
+                     <i class="fas fa-keyboard me-1"></i> ${masterScannedState.errorMsg || "Ingresa 1 Nombre, 1 Apellido y el número de dorsal."}
+                   </div>`
+              : "";
+
+          let masterContentHtml = "";
+          if (masterScannedState.step === "processing") {
+            masterContentHtml = `
+              <div class="p-4 rounded-4 border border-warning border-opacity-50 text-center" style="background: rgba(0,0,0,0.55); min-height: 360px; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+                <div class="spinner-border text-warning mb-3" style="width: 3rem; height: 3rem;"></div>
+                <h5 class="fw-bold text-white mb-1">Leyendo cédula...</h5>
+                <p class="small text-white-50 mb-0">Extrayendo Nombre y Apellido automáticamente.</p>
+              </div>
+            `;
+          } else if (masterScannedState.step === "confirm") {
+            masterContentHtml = `
+              ${stepBanner}
+              <div class="p-3 rounded-4 border border-success border-opacity-50" style="background: rgba(0,0,0,0.55);">
+                ${masterScannedState.previewDataUrl ? `<div class="text-center mb-3"><img src="${masterScannedState.previewDataUrl}" alt="Cédula capturada" style="max-height: 120px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2);"></div>` : ""}
+                <div class="mb-3">
+                  <label class="form-label text-warning small fw-bold text-uppercase mb-1">Nombre y Apellido (Cédula):</label>
+                  <input type="text" id="masterCapturedNameInput" class="form-control bg-dark text-white border-secondary fw-bold fs-5 text-uppercase text-center"
+                         value="${(masterScannedState.name || "").replace(/"/g, "&quot;")}"
+                         placeholder="Ej: JUAN PEREZ"
+                         onkeydown="if(event.key==='Enter') document.getElementById('masterCapturedDorsalInput')?.focus()">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label text-success small fw-bold text-uppercase mb-1"><i class="fas fa-tshirt me-1"></i> Ingrese el Número / Dorsal:</label>
+                  <input type="number" inputmode="numeric" id="masterCapturedDorsalInput" class="form-control bg-dark text-warning border-success fw-bold fs-1 text-center shadow-none"
+                         placeholder="#"
+                         onkeydown="if(event.key==='Enter') window.confirmMasterScannedPlayer()">
+                </div>
+                <button type="button" class="btn btn-success btn-lg rounded-pill w-100 py-3 fw-bold mb-2 shadow" onclick="window.confirmMasterScannedPlayer()">
+                  <i class="fas fa-save me-2"></i> GUARDAR Y CONTINUAR (${status.filled + 1}/${status.total})
+                </button>
+                <button type="button" class="btn btn-outline-warning btn-sm rounded-pill w-100 py-2 fw-bold" onclick="window.retakeMasterCedula()">
+                  <i class="fas fa-camera me-1"></i> Volver a escanear cédula
+                </button>
+              </div>
+            `;
+          } else {
+            masterContentHtml = `
+              <div class="p-3 rounded-4 border border-warning border-opacity-50" style="background: rgba(0,0,0,0.6);">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge bg-warning text-dark fw-bold px-2.5 py-1 rounded-pill"><i class="fas fa-id-card me-1"></i> ESCÁNER DE CÉDULA (MASTER)</span>
+                  <span class="badge bg-dark border border-secondary text-warning small" id="masterRosterCountBadge">Cédula MASTER (${currentTeamCategory || "MASTER"})</span>
+                </div>
+                <div id="masterCameraStatus" class="small mb-2 text-center text-white-50">
+                  <span class="spinner-border spinner-border-sm text-warning me-1"></span> Abriendo cámara...
+                </div>
+                <div class="position-relative rounded-4 overflow-hidden mb-3 bg-black border border-secondary" style="min-height: 240px; display:flex; align-items:center; justify-content:center;">
+                  <video id="masterCameraVideo" autoplay playsinline muted style="width:100%; max-height: 300px; object-fit:cover;"></video>
+                  <div style="position:absolute; inset:14% 8%; border:2px dashed rgba(46,204,113,0.85); border-radius:12px; pointer-events:none; box-shadow: 0 0 0 9999px rgba(0,0,0,0.22);">
+                    <span class="badge bg-dark bg-opacity-75 text-success position-absolute top-0 start-50 translate-middle-x mt-1" style="font-size:0.65rem;">ENFOCA NOMBRES Y APELLIDOS</span>
+                  </div>
+                </div>
+                <input type="file" id="masterCedulaFileInput" accept="image/*" capture="environment" class="d-none" onchange="window.handleMasterCedulaFile(this)">
+                <div class="d-grid gap-2">
+                  <button type="button" class="btn btn-warning btn-lg rounded-pill fw-bold py-3 shadow" onclick="window.captureMasterCedula()">
+                    <i class="fas fa-camera me-2"></i> CAPTURAR CÉDULA
+                  </button>
+                  <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-outline-light btn-sm rounded-pill flex-fill py-2 fw-bold" onclick="document.getElementById('masterCedulaFileInput').click()">
+                      <i class="fas fa-image me-1"></i> Tomar / Subir Foto
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill flex-fill py-2 fw-bold" onclick="window.enterMasterManualMode()">
+                      <i class="fas fa-keyboard me-1"></i> Escribir Manual
+                    </button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          modalBody.innerHTML = `
+            <div class="d-flex justify-content-between align-items-center mb-3 p-2 px-3 rounded-4 flex-wrap gap-2" style="background: rgba(255,255,255,0.04); border: 1px solid rgba(46,204,113,0.3);">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="badge bg-success px-3 py-1.5 rounded-pill fs-6 fw-bold">
+                        <i class="fas fa-users me-1"></i> ${status.filled} / ${status.total} ${status.isChanges ? "Cambios Realizados" : "Jugadores en Cancha"}
+                    </span>
+                    ${status.filled < status.total ? `<small class="text-warning fw-bold"><i class="fas fa-arrow-right me-1"></i> ${status.isChanges ? "Registrando Cambio #" + (status.currentIndex + 1) : "Casillero actual #" + (status.currentIndex + 1)}</small>` : `<small class="text-success fw-bold"><i class="fas fa-check-double me-1"></i> ¡Nómina Completa!</small>`}
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-light rounded-pill px-3 fw-bold" data-bs-dismiss="modal">
+                    <i class="fas fa-check-circle text-success me-1"></i> Terminar / Cerrar
+                </button>
+            </div>
+            ${lastAddedMessage ? `<div class="alert alert-success py-2 px-3 mb-3 rounded-pill text-center fw-bold animate__animated animate__fadeIn" style="font-size:0.92rem; background: rgba(46,204,113,0.2); border: 1px solid #2ecc71; color:#2ecc71;"><i class="fas fa-check-circle me-1"></i> ${lastAddedMessage}</div>` : ""}
+            ${masterContentHtml}
+          `;
+
+          if (masterScannedState.step === "camera") {
+            setTimeout(() => startMasterCamera(), 60);
+          }
+          return;
         }
 
         if (dorsalSearchQuery) {
@@ -6037,6 +6484,7 @@
       }
 
       function renderSelectPlayerExitingView(enteringName, enteringNum) {
+        if (typeof stopMasterCamera === "function") stopMasterCamera();
         const modalBody = document.getElementById("playerSelectorBody");
         if (!modalBody) return;
 
@@ -6344,6 +6792,10 @@
                   </div>
               `;
           document.body.appendChild(modalEl);
+          modalEl.addEventListener("hidden.bs.modal", () => {
+            if (typeof stopMasterCamera === "function") stopMasterCamera();
+            masterScannedState = { step: "camera", name: "", previewDataUrl: "", errorMsg: "" };
+          });
         } else {
           const dlg = modalEl.querySelector(".modal-dialog");
           if (dlg) {
