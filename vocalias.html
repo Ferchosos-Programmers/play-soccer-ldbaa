@@ -1349,8 +1349,8 @@
               meta.data.forEach((x) => {
                 if (isMatchProgrammed(x)) {
                   const j = parseInt(x.jornada) || 1;
-                  // Limitar a las fechas oficialmente programadas del campeonato
-                  if (j <= 15) {
+                  // Solo mostrar hasta la Jornada 10 oficial
+                  if (j >= 1 && j <= 10) {
                     jornadasProgramadas.add(j);
                     counts[j] = (counts[j] || 0) + 1;
                   }
@@ -5125,13 +5125,29 @@
                 </div>
               `;
             }
+            const allowManualEntry = currentTeamPlayersList.length === 0;
+            const safeDorsalEscaped = String(dorsalSearchQuery).replace(/'/g, "\\'");
             return `
               <div class="text-center py-4 text-white-50 d-flex flex-column align-items-center justify-content-center animate__animated animate__fadeIn" style="min-height: 360px;">
-                  <i class="fas fa-user-slash text-warning opacity-75 mb-3" style="font-size: 4rem;"></i>
+                  <i class="fas fa-user-slash text-warning opacity-75 mb-3" style="font-size: 3.5rem;"></i>
                   <h5 class="fw-bold text-white mb-2">No se encontró jugador con dorsal #${dorsalSearchQuery}</h5>
-                  <p class="small text-white-50 mb-3" style="max-width: 360px;">
-                      No existe ningún jugador registrado con el dorsal <b>#${dorsalSearchQuery}</b> en <b>${currentTeamName}</b> (${currentTeamCategory || "Esta Categoría"}).
+                  <p class="small text-white-50 mb-3" style="max-width: 380px;">
+                      ${
+                        allowManualEntry
+                          ? `Aún no hay nómina inscrita en <b>${currentTeamName}</b> (${currentTeamCategory || "Esta Categoría"}). Puedes habilitar al jugador manualmente con su nombre y dorsal.`
+                          : `No existe ningún jugador registrado con el dorsal <b>#${dorsalSearchQuery}</b> en <b>${currentTeamName}</b> (${currentTeamCategory || "Esta Categoría"}).`
+                      }
                   </p>
+                  ${
+                    allowManualEntry
+                      ? `<div class="w-100 mb-3" style="max-width: 360px;">
+                           <input type="text" id="manualPlayerNameInput" class="form-control bg-dark text-white border-warning text-center fw-bold mb-2" placeholder="Nombre y Apellido del Jugador">
+                           <button type="button" class="btn btn-success rounded-pill w-100 py-2 fw-bold" onclick="window.confirmManualPlayer('${safeDorsalEscaped}')">
+                             <i class="fas fa-user-plus me-1"></i> Habilitar Dorsal #${dorsalSearchQuery}
+                           </button>
+                         </div>`
+                      : ""
+                  }
                   <button type="button" class="btn btn-outline-warning btn-sm rounded-pill px-4 py-2 fw-bold" onclick="window.clearSearchQuery()">
                       <i class="fas fa-arrow-left me-1"></i> Intentar con otro dorsal
                   </button>
@@ -5463,6 +5479,16 @@
 
       window.confirmSelectPlayer = function (name, number) {
         selectPlayer(name, number);
+      };
+
+      window.confirmManualPlayer = function (number) {
+        const inp = document.getElementById("manualPlayerNameInput");
+        const name = (inp?.value || "").trim().toUpperCase();
+        if (!name) {
+          inp?.focus();
+          return;
+        }
+        selectPlayer(name, String(number || "").trim());
       };
 
       // Compatibilidad con llamada de cédula

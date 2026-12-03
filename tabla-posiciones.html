@@ -97,6 +97,9 @@
         <li class="nav-item" role="presentation">
           <button class="nav-link" id="femenino-tab" data-bs-toggle="pill" data-bs-target="#femenino" type="button" role="tab">FEMENINO</button>
         </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="master-tab" data-bs-toggle="pill" data-bs-target="#master" type="button" role="tab">MASTER</button>
+        </li>
       </ul>
 
       <div class="tab-content" id="categoryTabContent">
@@ -149,6 +152,24 @@
                   <tr><th>Pos</th><th>Equipo</th><th>PJ</th><th>PG</th><th>PE</th><th>PP</th><th>GF</th><th>GC</th><th>DG</th><th>Pts</th></tr>
                 </thead>
                 <tbody id="femeninoTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="master" role="tabpanel">
+           <div class="d-flex justify-content-end mb-3">
+            <button class="btn-export" onclick="exportarTablaExcel('master')">
+              <i class="fas fa-file-excel me-2"></i>Exportar Excel
+            </button>
+          </div>
+          <div class="table-premium-container p-0 overflow-hidden">
+            <div class="table-responsive">
+              <table class="table-premium">
+                <thead>
+                  <tr><th>Pos</th><th>Equipo</th><th>PJ</th><th>PG</th><th>PE</th><th>PP</th><th>GF</th><th>GC</th><th>DG</th><th>Pts</th></tr>
+                </thead>
+                <tbody id="masterTableBody"></tbody>
               </table>
             </div>
           </div>

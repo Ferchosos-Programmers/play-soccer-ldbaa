@@ -220,6 +220,9 @@
       .cat-femenino {
         background: #e74c3c;
       }
+      .cat-master {
+        background: #f1c40f;
+      }
 
       .match-grid-elite {
         display: grid;
@@ -1928,6 +1931,8 @@
           return `<span class="badge-cat-primera">PRIMERA</span>`;
         if (norm === "FEMENINO")
           return `<span class="badge-cat-femenino">FEMENINO</span>`;
+        if (norm.includes("MASTER"))
+          return `<span class="badge-cat-master">MASTER</span>`;
         return `<span class="badge bg-secondary">${cat}</span>`;
       }
 
@@ -1956,6 +1961,9 @@
           });
 
           meta.data.forEach((m) => {
+            if (m.isFinalized || (m.horaRealAsignada && m.fechaRealAsignadaText)) {
+              return;
+            }
             const etapaNum = parseInt(m.fecha?.replace(/\D/g, "")) || 1;
             m.jornada = computeSynchronizedJornada(
               cat,
@@ -2003,16 +2011,20 @@
           snapshot.forEach((doc) => {
             const data = doc.data();
             const cat = data.category;
-            if (
-              !latestVersions[cat] ||
-              data.createdAt.toMillis() >
-                latestVersions[cat].createdAt.toMillis()
-            ) {
+            const docTime =
+              data.updatedAt?.toMillis?.() ||
+              data.createdAt?.toMillis?.() ||
+              0;
+            const currTime =
+              latestVersions[cat]?.updatedAt?.toMillis?.() ||
+              latestVersions[cat]?.createdAt?.toMillis?.() ||
+              0;
+            if (!latestVersions[cat] || docTime >= currTime) {
               latestVersions[cat] = { id: doc.id, ...data };
             }
           });
 
-          // Aplicar sincronización inteligente basada en el Calendario Maestro Oficial
+          // Preservar jornadas ya asignadas/programadas/finalizadas; solo sincronizar las que no tienen jornada válida
           Object.values(latestVersions).forEach((fix) => {
             const cat = fix.category;
             let totalEtapasCat = 0;
@@ -2022,13 +2034,21 @@
             });
 
             fix.data.forEach((m) => {
-              const etapaNum = parseInt(m.fecha?.replace(/\D/g, "")) || 1;
-              m.jornada = computeSynchronizedJornada(
-                cat,
-                m,
-                etapaNum,
-                totalEtapasCat,
-              );
+              if (
+                m.jornada === undefined ||
+                m.jornada === null ||
+                isNaN(parseInt(m.jornada))
+              ) {
+                const etapaNum = parseInt(m.fecha?.replace(/\D/g, "")) || 1;
+                m.jornada = computeSynchronizedJornada(
+                  cat,
+                  m,
+                  etapaNum,
+                  totalEtapasCat,
+                );
+              } else {
+                m.jornada = parseInt(m.jornada);
+              }
             });
 
             fixturesMap.set(fix.id, {
@@ -2073,6 +2093,7 @@
                   MAXIMA: 0,
                   PRIMERA: 0,
                   FEMENINO: 0,
+                  MASTER: 0,
                 };
 
               if (
@@ -2087,6 +2108,8 @@
                   jornadaCatMatches[x.jornada].PRIMERA++;
                 else if (catNorm === "FEMENINO")
                   jornadaCatMatches[x.jornada].FEMENINO++;
+                else if (catNorm.includes("MASTER"))
+                  jornadaCatMatches[x.jornada].MASTER++;
               }
             });
           });
@@ -2098,6 +2121,7 @@
               MAXIMA: 0,
               PRIMERA: 0,
               FEMENINO: 0,
+              MASTER: 0,
             };
             const calInfo = CALENDARIO_OFICIAL[j] || {
               date: `Semana ${j}`,
@@ -2125,6 +2149,7 @@
                     ${catCounts.MAXIMA > 0 ? `<span class="badge" style="background: rgba(46, 204, 113, 0.15); color: #2ecc71; border: 1px solid rgba(46, 204, 113, 0.3); font-size: 0.65rem;">MÁX: ${catCounts.MAXIMA}</span>` : ""}
                     ${catCounts.PRIMERA > 0 ? `<span class="badge" style="background: rgba(52, 152, 219, 0.15); color: #3498db; border: 1px solid rgba(52, 152, 219, 0.3); font-size: 0.65rem;">PRI: ${catCounts.PRIMERA}</span>` : ""}
                     ${catCounts.FEMENINO > 0 ? `<span class="badge" style="background: rgba(231, 76, 60, 0.15); color: #e74c3c; border: 1px solid rgba(231, 76, 60, 0.3); font-size: 0.65rem;">FEM: ${catCounts.FEMENINO}</span>` : ""}
+                    ${catCounts.MASTER > 0 ? `<span class="badge" style="background: rgba(241, 196, 15, 0.15); color: #f1c40f; border: 1px solid rgba(241, 196, 15, 0.3); font-size: 0.65rem;">MAS: ${catCounts.MASTER}</span>` : ""}
                   </div>
 
                   <span class="match-count">${count} encuentros</span>
@@ -4014,15 +4039,7 @@
               }
             }
 
-            // Limpieza estricta de Jornada 8: ninguna debe quedar programada
-            if (m.jornada >= 8 && m.horaRealAsignada) {
-              m.horaRealAsignada = "";
-              m.fechaRealAsignadaText = "";
-              m.camerinoLocal = "";
-              m.camerinoVisitor = "";
-              m.vocalAsignado = "";
-              m.veedorAsignado = "";
-            }
+            // Protección: nunca borrar programación de jornadas >= 8
           });
         });
 
@@ -5486,12 +5503,71 @@
         });
         try {
           const batch = db.batch();
-          fixturesMap.forEach((meta, fixId) => {
-            batch.update(db.collection("fixtures").doc(fixId), {
-              data: meta.data,
+          const protectedFields = [
+            "isFinalized",
+            "golesLocal",
+            "golesVisitor",
+            "playersLocal",
+            "playersVisitor",
+            "changesLocal",
+            "changesVisitor",
+            "vocalReport",
+            "refereeReport",
+            "vedorReport",
+            "billingLocal",
+            "billingVisitor",
+            "liveStatus",
+            "penalties",
+            "pointsPenalty",
+            "finalizedAt",
+            "manualScore",
+            "isManualScore",
+          ];
+
+          for (const [fixId, meta] of fixturesMap.entries()) {
+            const docRef = db.collection("fixtures").doc(fixId);
+            const liveSnap = await docRef.get();
+            const liveData = liveSnap.exists && Array.isArray(liveSnap.data().data)
+              ? liveSnap.data().data
+              : [];
+
+            const mergedData = meta.data.map((m, idx) => {
+              const liveM =
+                liveData.find(
+                  (lm) =>
+                    (m.matchId && lm.matchId === m.matchId) ||
+                    (lm.local === m.local &&
+                      lm.visitor === m.visitor &&
+                      parseInt(lm.jornada) === parseInt(m.jornada)),
+                ) || liveData[idx];
+
+              if (!liveM) return m;
+
+              const hasLiveAct =
+                liveM.isFinalized === true ||
+                !!liveM.vocalReport ||
+                !!liveM.refereeReport ||
+                (Array.isArray(liveM.playersLocal) && liveM.playersLocal.length > 0) ||
+                (Array.isArray(liveM.playersVisitor) && liveM.playersVisitor.length > 0);
+
+              if (!hasLiveAct) return m;
+
+              const safeMerged = { ...m };
+              protectedFields.forEach((pf) => {
+                if (liveM[pf] !== undefined) safeMerged[pf] = liveM[pf];
+              });
+              if (liveM.isFinalized === true && liveM.jornada !== undefined) {
+                safeMerged.jornada = liveM.jornada;
+              }
+              return safeMerged;
+            });
+
+            meta.data = mergedData;
+            batch.update(docRef, {
+              data: mergedData,
               updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
             });
-          });
+          }
           await batch.commit();
           Swal.fire({
             title: "¡Éxito!",

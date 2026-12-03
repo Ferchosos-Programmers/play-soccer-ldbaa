@@ -367,6 +367,17 @@
             FEMENINO
           </button>
         </li>
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link fw-bold"
+            id="master-tab"
+            data-bs-toggle="pill"
+            type="button"
+            role="tab"
+          >
+            MASTER
+          </button>
+        </li>
       </ul>
 
       <!-- Pestañas Principales (En Vivo & Resultados, Posiciones, Goleadores) -->
@@ -673,12 +684,14 @@
                         "",
                       ),
                     ) || 1;
-                  validMatches.push({
-                    ...m,
-                    _fixId: fix.id,
-                    _fixCategory: fix.category || m.category || categoryStr,
-                    _jornadaNum: jNum,
-                  });
+                  if (jNum >= 1 && jNum <= 10) {
+                    validMatches.push({
+                      ...m,
+                      _fixId: fix.id,
+                      _fixCategory: fix.category || m.category || categoryStr,
+                      _jornadaNum: jNum,
+                    });
+                  }
                 }
               }
             });

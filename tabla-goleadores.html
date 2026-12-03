@@ -158,6 +158,18 @@
             FEMENINO
           </button>
         </li>
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link"
+            id="master-tab"
+            data-bs-toggle="pill"
+            data-bs-target="#master"
+            type="button"
+            role="tab"
+          >
+            MASTER
+          </button>
+        </li>
       </ul>
 
       <div class="tab-content mt-4" id="categoryTabContent">
@@ -210,6 +222,24 @@
                   </tr>
                 </thead>
                 <tbody id="femeninoTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="master" role="tabpanel">
+          <div class="table-premium-container p-0 overflow-hidden">
+            <div class="table-responsive">
+              <table class="table-premium">
+                <thead>
+                  <tr>
+                    <th style="width: 80px">Pos</th>
+                    <th class="text-start ps-4">Jugador</th>
+                    <th class="text-start ps-4">Equipo</th>
+                    <th style="width: 150px">Goles</th>
+                  </tr>
+                </thead>
+                <tbody id="masterTableBody"></tbody>
               </table>
             </div>
           </div>
