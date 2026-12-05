@@ -38,7 +38,10 @@
     <script src="js/global-swal-patch.js"></script>
     <script src="js/pwa-installer.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"
+      defer
+    ></script>
 
     <style>
       .jornada-card-elite {
@@ -4712,7 +4715,12 @@
         currentTeamCategory = category;
         selectedPlayerForPreview = null;
         dorsalSearchQuery = "";
-        masterScannedState = { step: "camera", name: "", previewDataUrl: "", errorMsg: "" };
+        masterScannedState = {
+          step: "camera",
+          name: "",
+          previewDataUrl: "",
+          errorMsg: "",
+        };
 
         const isSubstitution =
           inputElement?.closest("tbody")?.id?.includes("Cambios") || false;
@@ -4741,7 +4749,12 @@
           document.body.appendChild(modalEl);
           modalEl.addEventListener("hidden.bs.modal", () => {
             if (typeof stopMasterCamera === "function") stopMasterCamera();
-            masterScannedState = { step: "camera", name: "", previewDataUrl: "", errorMsg: "" };
+            masterScannedState = {
+              step: "camera",
+              name: "",
+              previewDataUrl: "",
+              errorMsg: "",
+            };
           });
         } else {
           const dlg = modalEl.querySelector(".modal-dialog");
@@ -4834,6 +4847,7 @@
               );
             }
 
+            // Si el modal sigue abierto, refrescar la vista reactivamente
             // Si el modal sigue abierto, refrescar la vista reactivamente (sin reiniciar cámara en MASTER sin inscritos)
             const modalInstance = bootstrap.Modal.getInstance(modalEl);
             if (modalInstance && currentTeamName === teamName) {
@@ -4842,7 +4856,9 @@
                 isMasterCategoryMode() &&
                 (!players || players.length === 0)
               ) {
-                const badgeEl = document.getElementById("masterRosterCountBadge");
+                const badgeEl = document.getElementById(
+                  "masterRosterCountBadge",
+                );
                 if (badgeEl) {
                   badgeEl.textContent = `Cédula MASTER (${currentTeamCategory || "MASTER"})`;
                 }
@@ -5253,9 +5269,11 @@
         if (window.Tesseract) return window.Tesseract;
         await new Promise((resolve, reject) => {
           const s = document.createElement("script");
-          s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+          s.src =
+            "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
           s.onload = resolve;
-          s.onerror = () => reject(new Error("No se pudo cargar el lector OCR"));
+          s.onerror = () =>
+            reject(new Error("No se pudo cargar el lector OCR"));
           document.head.appendChild(s);
         });
         return window.Tesseract;
@@ -5263,7 +5281,10 @@
 
       async function processMasterCedulaCanvas(canvas) {
         masterScannedState.step = "processing";
-        masterScannedState.previewDataUrl = canvas.toDataURL("image/jpeg", 0.85);
+        masterScannedState.previewDataUrl = canvas.toDataURL(
+          "image/jpeg",
+          0.85,
+        );
         masterScannedState.errorMsg = "";
         stopMasterCamera();
         renderPlayerSelectionView();
@@ -5278,27 +5299,36 @@
           const d = imgData.data;
           for (let i = 0; i < d.length; i += 4) {
             const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-            const boosted = Math.min(255, Math.max(0, (gray - 128) * 1.35 + 128));
+            const boosted = Math.min(
+              255,
+              Math.max(0, (gray - 128) * 1.35 + 128),
+            );
             d[i] = d[i + 1] = d[i + 2] = boosted;
           }
           ctx.putImageData(imgData, 0, 0);
 
           const result = await TesseractLib.recognize(canvas, "spa");
-          detectedName = extractOneNameOneLastNameFromCedula(result?.data?.text || "");
+          detectedName = extractOneNameOneLastNameFromCedula(
+            result?.data?.text || "",
+          );
         } catch (err) {
           console.warn("OCR cédula error:", err);
-          ocrError = "No se pudo leer automáticamente la cédula; escribe o corrige el Nombre y Apellido.";
+          ocrError =
+            "No se pudo leer automáticamente la cédula; escribe o corrige el Nombre y Apellido.";
         }
 
         masterScannedState.step = "confirm";
         masterScannedState.name = detectedName;
         masterScannedState.errorMsg = !detectedName
-          ? ocrError || "No se detectó claro el nombre por reflejo/enfoque. Escríbelo abajo o toma otra foto."
+          ? ocrError ||
+            "No se detectó claro el nombre por reflejo/enfoque. Escríbelo abajo o toma otra foto."
           : "";
         renderPlayerSelectionView();
 
         setTimeout(() => {
-          const dorsalInp = document.getElementById("masterCapturedDorsalInput");
+          const dorsalInp = document.getElementById(
+            "masterCapturedDorsalInput",
+          );
           const nameInp = document.getElementById("masterCapturedNameInput");
           if (detectedName && dorsalInp) {
             dorsalInp.focus();
@@ -5317,7 +5347,9 @@
         const canvas = document.createElement("canvas");
         canvas.width = video.videoWidth;
         canvas.height = video.videoHeight;
-        canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+        canvas
+          .getContext("2d")
+          .drawImage(video, 0, 0, canvas.width, canvas.height);
         processMasterCedulaCanvas(canvas);
       };
 
@@ -5332,7 +5364,9 @@
           const canvas = document.createElement("canvas");
           canvas.width = Math.round(img.width * scale);
           canvas.height = Math.round(img.height * scale);
-          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          canvas
+            .getContext("2d")
+            .drawImage(img, 0, 0, canvas.width, canvas.height);
           URL.revokeObjectURL(url);
           processMasterCedulaCanvas(canvas);
         };
@@ -5340,20 +5374,39 @@
       };
 
       window.retakeMasterCedula = function () {
-        masterScannedState = { step: "camera", name: "", previewDataUrl: "", errorMsg: "" };
+        masterScannedState = {
+          step: "camera",
+          name: "",
+          previewDataUrl: "",
+          errorMsg: "",
+        };
         renderPlayerSelectionView();
       };
 
       window.enterMasterManualMode = function () {
         stopMasterCamera();
-        masterScannedState = { step: "confirm", name: "", previewDataUrl: "", errorMsg: "" };
+        masterScannedState = {
+          step: "confirm",
+          name: "",
+          previewDataUrl: "",
+          errorMsg: "",
+        };
         renderPlayerSelectionView();
-        setTimeout(() => document.getElementById("masterCapturedNameInput")?.focus(), 60);
+        setTimeout(
+          () => document.getElementById("masterCapturedNameInput")?.focus(),
+          60,
+        );
       };
 
       window.confirmMasterScannedPlayer = function () {
-        const nameVal = (document.getElementById("masterCapturedNameInput")?.value || "").trim().toUpperCase();
-        const dorsalVal = (document.getElementById("masterCapturedDorsalInput")?.value || "").trim();
+        const nameVal = (
+          document.getElementById("masterCapturedNameInput")?.value || ""
+        )
+          .trim()
+          .toUpperCase();
+        const dorsalVal = (
+          document.getElementById("masterCapturedDorsalInput")?.value || ""
+        ).trim();
         if (!nameVal) {
           document.getElementById("masterCapturedNameInput")?.focus();
           return;
@@ -5362,7 +5415,12 @@
           document.getElementById("masterCapturedDorsalInput")?.focus();
           return;
         }
-        masterScannedState = { step: "camera", name: "", previewDataUrl: "", errorMsg: "" };
+        masterScannedState = {
+          step: "camera",
+          name: "",
+          previewDataUrl: "",
+          errorMsg: "",
+        };
         selectPlayer(nameVal, dorsalVal);
       };
 
@@ -5573,7 +5631,10 @@
               `;
             }
             const allowManualEntry = currentTeamPlayersList.length === 0;
-            const safeDorsalEscaped = String(dorsalSearchQuery).replace(/'/g, "\\'");
+            const safeDorsalEscaped = String(dorsalSearchQuery).replace(
+              /'/g,
+              "\\'",
+            );
             return `
               <div class="text-center py-4 text-white-50 d-flex flex-column align-items-center justify-content-center animate__animated animate__fadeIn" style="min-height: 360px;">
                   <i class="fas fa-user-slash text-warning opacity-75 mb-3" style="font-size: 3.5rem;"></i>
@@ -6794,7 +6855,12 @@
           document.body.appendChild(modalEl);
           modalEl.addEventListener("hidden.bs.modal", () => {
             if (typeof stopMasterCamera === "function") stopMasterCamera();
-            masterScannedState = { step: "camera", name: "", previewDataUrl: "", errorMsg: "" };
+            masterScannedState = {
+              step: "camera",
+              name: "",
+              previewDataUrl: "",
+              errorMsg: "",
+            };
           });
         } else {
           const dlg = modalEl.querySelector(".modal-dialog");
