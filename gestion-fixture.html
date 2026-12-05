@@ -4603,7 +4603,9 @@
               m.jornada === currentJornada &&
               !m.isRest &&
               m.local !== "DESCANSA" &&
-              m.visitor !== "DESCANSA",
+              m.visitor !== "DESCANSA" &&
+              m.isFinalized !== true &&
+              !m.vocalReport,
           );
           list.forEach((m) => {
             m._cat = meta.category;
@@ -5516,6 +5518,7 @@
             "vedorReport",
             "billingLocal",
             "billingVisitor",
+            "status",
             "liveStatus",
             "penalties",
             "pointsPenalty",
@@ -5543,14 +5546,16 @@
 
               if (!liveM) return m;
 
-              const hasLiveAct =
+              const hasLiveData =
                 liveM.isFinalized === true ||
                 !!liveM.vocalReport ||
                 !!liveM.refereeReport ||
+                !!liveM.billingLocal ||
+                !!liveM.billingVisitor ||
                 (Array.isArray(liveM.playersLocal) && liveM.playersLocal.length > 0) ||
                 (Array.isArray(liveM.playersVisitor) && liveM.playersVisitor.length > 0);
 
-              if (!hasLiveAct) return m;
+              if (!hasLiveData) return m;
 
               const safeMerged = { ...m };
               protectedFields.forEach((pf) => {

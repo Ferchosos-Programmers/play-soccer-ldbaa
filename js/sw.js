@@ -1,10 +1,9 @@
 // Service Worker para LDBAA PWA
-const CACHE_NAME = 'ldbaa-cache-v1';
+const CACHE_NAME = 'ldbaa-cache-v3';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
-  './vocalias.html',
   './pasion-argelia.html',
   './carnetizacion.html',
   './login.html',
@@ -51,6 +50,18 @@ self.addEventListener('fetch', (event) => {
     requestUrl.origin.includes('identitytoolkit') ||
     requestUrl.origin.includes('googleapis.com')
   ) {
+    return;
+  }
+
+  // Páginas administrativas y vocalías: siempre red directa para evitar versiones viejas en caché
+  if (
+    requestUrl.pathname.includes('gestion-fixture.html') ||
+    requestUrl.pathname.includes('vocalias.html') ||
+    requestUrl.pathname.includes('generar-fixture.html') ||
+    requestUrl.pathname.includes('super-admin.html') ||
+    requestUrl.pathname.includes('tesorero-dashboard.html')
+  ) {
+    event.respondWith(fetch(event.request));
     return;
   }
 
