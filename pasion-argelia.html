@@ -684,7 +684,7 @@
                         "",
                       ),
                     ) || 1;
-                  if (jNum >= 1 && jNum <= 10) {
+                  if (jNum >= 1 && jNum <= 11) {
                     validMatches.push({
                       ...m,
                       _fixId: fix.id,
@@ -1440,10 +1440,10 @@
 
           const findTeamKey = (name) => {
             if (!name) return null;
-            const clean = name.trim().toLowerCase();
+            const clean = name.trim().toLowerCase().replace(/[\.\s]+/g, "");
             return (
               Object.keys(teamsData).find(
-                (k) => k.trim().toLowerCase() === clean,
+                (k) => k.trim().toLowerCase().replace(/[\.\s]+/g, "") === clean,
               ) || null
             );
           };

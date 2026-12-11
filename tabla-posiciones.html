@@ -306,8 +306,8 @@
 
           const findTeamKey = (name) => {
             if (!name) return null;
-            const clean = name.trim().toLowerCase();
-            return Object.keys(teamsData).find(k => k.trim().toLowerCase() === clean) || null;
+            const clean = name.trim().toLowerCase().replace(/[\.\s]+/g, "");
+            return Object.keys(teamsData).find(k => k.trim().toLowerCase().replace(/[\.\s]+/g, "") === clean) || null;
           };
 
           // 2. Obtener fixtures (partidos)
