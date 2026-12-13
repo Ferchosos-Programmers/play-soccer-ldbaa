@@ -6,7 +6,6 @@ const API_KEY = "AIzaSyAzRTlx96sL8rxcgLauftrTWpr5VlwjV00";
 const CAMP_ID = "p7eMp1ciqd67iQCiA4JV";
 const PRIMERA_ID = "jyic2A9h9G3v3iAwIYR8";
 const FEMENINO_ID = "k5SOL1Q5cPuwHA6MMf22";
-const MAXIMA_ID = "Kjqtm2Ss23JKFicur3uw";
 const MASTER_DOC_ID = "masterNuevaEra2026";
 
 function request(url, options = {}, body = null) {
@@ -29,9 +28,11 @@ function request(url, options = {}, body = null) {
 }
 
 async function getDoc(docId) {
-  const url = `https://firestore.googleapis.com/v1/projects/ldbaa-calificaciones/databases/(default)/documents/fixtures/${docId}?key=${API_KEY}`;
-  const res = await request(url, { method: 'GET' });
-  if (res.status !== 200) throw new Error(`Failed to get doc ${docId}, status: ${res.status}`);
+  const res = await request(
+    `https://firestore.googleapis.com/v1/projects/ldbaa-calificaciones/databases/(default)/documents/fixtures/${docId}?key=${API_KEY}`,
+    { method: 'GET' }
+  );
+  if (res.status !== 200) throw new Error(`GET ${docId} failed: ${res.status}`);
   return res.body;
 }
 
@@ -47,9 +48,13 @@ async function patchDoc(docId, values) {
     }
   });
   if (res.status !== 200) {
-    throw new Error(`Failed to patch doc ${docId}, status: ${res.status}, body: ${JSON.stringify(res.body || res.raw)}`);
+    throw new Error(`PATCH ${docId} failed: ${res.status} ${JSON.stringify(res.body || res.raw)}`);
   }
   return res.body;
+}
+
+function normName(s) {
+  return String(s || '').trim().toUpperCase().replace(/\s+/g, ' ');
 }
 
 function clearScheduleFields(f) {
@@ -68,11 +73,22 @@ function clearScheduleFields(f) {
 }
 
 function applyScheduleKeepState(f, {
-  local, visitor, camerinoLocal, camerinoVisitor, vocal, veedor,
+  expectedLocal, expectedVisitor, camerinoLocal, camerinoVisitor, vocal, veedor,
   hora, dia, date, jornada, category, fixId, matchId
 }) {
-  f.local = { stringValue: local };
-  f.visitor = { stringValue: visitor };
+  const curLocal = f.local?.stringValue || '';
+  const curVisitor = f.visitor?.stringValue || '';
+
+  if (curLocal && normName(curLocal) !== normName(expectedLocal)) {
+    throw new Error(`Mismatch local in ${fixId}: expected "${expectedLocal}", found "${curLocal}"`);
+  }
+  if (curVisitor && normName(curVisitor) !== normName(expectedVisitor)) {
+    throw new Error(`Mismatch visitor in ${fixId}: expected "${expectedVisitor}", found "${curVisitor}"`);
+  }
+
+  // Preservar espacios canonicos del fixture existente (ej. "INTER ", "3 DE JULIO ", "PALMEIRAS ")
+  f.local = { stringValue: curLocal || expectedLocal };
+  f.visitor = { stringValue: curVisitor || expectedVisitor };
   f.camerinoLocal = { stringValue: String(camerinoLocal) };
   f.camerinoVisitor = { stringValue: String(camerinoVisitor) };
   f.vocalAsignado = { stringValue: vocal };
@@ -94,7 +110,11 @@ function applyScheduleKeepState(f, {
   f.isRest = { booleanValue: false };
   f._cat = { stringValue: category };
   f._fixId = { stringValue: fixId };
-  if (matchId) f.matchId = { stringValue: matchId };
+
+  const existingMatchId = f.matchId?.stringValue;
+  if (!existingMatchId && matchId) {
+    f.matchId = { stringValue: matchId };
+  }
 
   if (f.isFinalized?.booleanValue !== true) {
     f.isFinalized = { booleanValue: false };
@@ -103,36 +123,32 @@ function applyScheduleKeepState(f, {
   }
 }
 
-async function execute() {
-  console.log("=== PROGRAMACIÓN OFICIAL 11VA FECHA (NUEVA ERA) ===");
-  const timestamp = Date.now();
+async function run() {
+  console.log("=== PROGRAMACIÓN OFICIAL 11VA FECHA (SÁBADO 12-12-2026 Y DOMINGO 13-12-2026) ===");
+  const ts = Date.now();
   const jsonDir = path.join(__dirname, '../json');
   if (!fs.existsSync(jsonDir)) fs.mkdirSync(jsonDir, { recursive: true });
 
-  console.log("\n1. Descargando y respaldando fixtures actuales...");
-  const [docPrimera, docFemenino, docMaxima, docMaster] = await Promise.all([
+  const [docPri, docFem, docMas] = await Promise.all([
     getDoc(PRIMERA_ID),
     getDoc(FEMENINO_ID),
-    getDoc(MAXIMA_ID),
     getDoc(MASTER_DOC_ID)
   ]);
 
-  fs.writeFileSync(path.join(jsonDir, `backup_before_f11_${PRIMERA_ID}_${timestamp}.json`), JSON.stringify(docPrimera, null, 2));
-  fs.writeFileSync(path.join(jsonDir, `backup_before_f11_${FEMENINO_ID}_${timestamp}.json`), JSON.stringify(docFemenino, null, 2));
-  fs.writeFileSync(path.join(jsonDir, `backup_before_f11_${MAXIMA_ID}_${timestamp}.json`), JSON.stringify(docMaxima, null, 2));
-  fs.writeFileSync(path.join(jsonDir, `backup_before_f11_${MASTER_DOC_ID}_${timestamp}.json`), JSON.stringify(docMaster, null, 2));
-  console.log("✅ Respaldos creados en json/.");
+  fs.writeFileSync(path.join(jsonDir, `backup_before_f11_${PRIMERA_ID}_${ts}.json`), JSON.stringify(docPri, null, 2));
+  fs.writeFileSync(path.join(jsonDir, `backup_before_f11_${FEMENINO_ID}_${ts}.json`), JSON.stringify(docFem, null, 2));
+  fs.writeFileSync(path.join(jsonDir, `backup_before_f11_${MASTER_DOC_ID}_${ts}.json`), JSON.stringify(docMas, null, 2));
+  console.log("✅ Respaldos de seguridad creados en json/.");
 
   // =========================================================================
-  // 2. FEMENINO: 4 partidos de Fecha 11 + 1 Descanso (idx 26)
+  // 1. FEMENINO (4 partidos en Fecha 11 + 1 descanso CD SPENCER)
   // =========================================================================
-  console.log("\n2. Programando FEMENINO 11VA FECHA (4 partidos + 1 descanso)...");
-  const femValues = docFemenino.fields.data.arrayValue.values;
+  const femVals = docFem.fields.data.arrayValue.values;
 
-  // Idx 27: Sábado 12-12-2026 09:40 | MANCHESTER (C3) vs ALIANZA JUVENIL (C1) | Vocal: PALMEIRAS | Veedor: ALMAGUER
-  applyScheduleKeepState(femValues[27].mapValue.fields, {
-    local: "MANCHESTER",
-    visitor: "ALIANZA JUVENIL",
+  // Sábado 12-12-2026 09:40 | MANCHESTER (C3) vs ALIANZA JUVENIL (C1) | Vocal: PALMEIRAS | Veedor: ALMAGUER -> Idx 27
+  applyScheduleKeepState(femVals[27].mapValue.fields, {
+    expectedLocal: "MANCHESTER",
+    expectedVisitor: "ALIANZA JUVENIL",
     camerinoLocal: "3",
     camerinoVisitor: "1",
     vocal: "PALMEIRAS",
@@ -143,13 +159,13 @@ async function execute() {
     jornada: 11,
     category: "FEMENINO",
     fixId: FEMENINO_ID,
-    matchId: femValues[27].mapValue.fields.matchId?.stringValue || `${FEMENINO_ID}_27`
+    matchId: `${FEMENINO_ID}_27_MANCHESTER_ALIANZAJUVENIL`
   });
 
-  // Idx 25: Sábado 12-12-2026 14:40 | PALMEIRAS (C2) vs CHELSEA (C4) | Vocal: RIVER PLATE | Veedor: MARSELLA FC
-  applyScheduleKeepState(femValues[25].mapValue.fields, {
-    local: "PALMEIRAS ",
-    visitor: "CHELSEA",
+  // Sábado 12-12-2026 14:40 | PALMEIRAS (C2) vs CHELSEA (C4) | Vocal: RIVER PLATE | Veedor: MARSELLA FC -> Idx 25
+  applyScheduleKeepState(femVals[25].mapValue.fields, {
+    expectedLocal: "PALMEIRAS",
+    expectedVisitor: "CHELSEA",
     camerinoLocal: "2",
     camerinoVisitor: "4",
     vocal: "RIVER PLATE",
@@ -160,30 +176,30 @@ async function execute() {
     jornada: 11,
     category: "FEMENINO",
     fixId: FEMENINO_ID,
-    matchId: femValues[25].mapValue.fields.matchId?.stringValue || `${FEMENINO_ID}_25`
+    matchId: `${FEMENINO_ID}_25_PALMEIRAS_CHELSEA`
   });
 
-  // Idx 28: Domingo 13-12-2026 09:40 | AC LATINOS (C2) vs VENTANAS SC (C4) | Vocal: LAKERS | Veedor: 3 DE JULIO
-  applyScheduleKeepState(femValues[28].mapValue.fields, {
-    local: "AC LATINOS",
-    visitor: "VENTANAS SC",
+  // Domingo 13-12-2026 09:40 | AC LATINOS (C2) vs VENTANAS SC (C4) | Vocal: LAKERS | Veedor: 3 DE JULIO -> Idx 28
+  applyScheduleKeepState(femVals[28].mapValue.fields, {
+    expectedLocal: "AC LATINOS",
+    expectedVisitor: "VENTANAS SC",
     camerinoLocal: "2",
     camerinoVisitor: "4",
     vocal: "LAKERS",
-    veedor: "3 DE JULIO ",
+    veedor: "3 DE JULIO",
     hora: "09:40",
     dia: "Domingo",
     date: "2026-12-13",
     jornada: 11,
     category: "FEMENINO",
     fixId: FEMENINO_ID,
-    matchId: femValues[28].mapValue.fields.matchId?.stringValue || `${FEMENINO_ID}_28`
+    matchId: `${FEMENINO_ID}_28_ACLATINOS_VENTANASSC`
   });
 
-  // Idx 29: Domingo 13-12-2026 13:00 | PORTOVIEJO FC (C2) vs DEP SPENCER (C4) | Vocal: DINAMO | Veedor: SD ARGENTINA
-  applyScheduleKeepState(femValues[29].mapValue.fields, {
-    local: "PORTOVIEJO FC",
-    visitor: "DEP SPENCER",
+  // Domingo 13-12-2026 13:00 | PORTOVIEJO FC (C2) vs DEP SPENCER (C4) | Vocal: DINAMO | Veedor: SD ARGENTINA -> Idx 29
+  applyScheduleKeepState(femVals[29].mapValue.fields, {
+    expectedLocal: "PORTOVIEJO FC",
+    expectedVisitor: "DEP SPENCER",
     camerinoLocal: "2",
     camerinoVisitor: "4",
     vocal: "DINAMO",
@@ -194,37 +210,26 @@ async function execute() {
     jornada: 11,
     category: "FEMENINO",
     fixId: FEMENINO_ID,
-    matchId: femValues[29].mapValue.fields.matchId?.stringValue || `${FEMENINO_ID}_29`
+    matchId: `${FEMENINO_ID}_29_PORTOVIEJOFC_DEPSPENCER`
   });
 
-  // Idx 26: DESCANSA vs CD SPENCER
-  femValues[26].mapValue.fields.jornada = { integerValue: "11" };
-  femValues[26].mapValue.fields.isRest = { booleanValue: true };
-  clearScheduleFields(femValues[26].mapValue.fields);
+  // Idx 26: DESCANSA vs CD SPENCER (J11 descanso)
+  femVals[26].mapValue.fields.jornada = { integerValue: "11" };
+  femVals[26].mapValue.fields.isRest = { booleanValue: true };
+  clearScheduleFields(femVals[26].mapValue.fields);
 
-  // Limpiar cualquier programación huérfana > J11 en FEMENINO
-  femValues.forEach((v, idx) => {
-    const f = v.mapValue.fields;
-    const j = parseInt(f.jornada?.integerValue || f.jornada?.stringValue) || 0;
-    if (j > 11 && f.isFinalized?.booleanValue !== true && (f.horaRealAsignada?.stringValue || f.fechaRealAsignadaText?.stringValue)) {
-      console.log(`  -> Limpiando programación > J11 en FEM ${idx}`);
-      clearScheduleFields(f);
-    }
-  });
-
-  await patchDoc(FEMENINO_ID, femValues);
-  console.log("✅ FEMENINO Fecha 11 guardado correctamente.");
+  await patchDoc(FEMENINO_ID, femVals);
+  console.log("✅ FEMENINO Fecha 11 guardado correctamente (4 partidos + 1 descanso).");
 
   // =========================================================================
-  // 3. PRIMERA: 7 partidos de Fecha 11 (indices 70..76)
+  // 2. PRIMERA (7 partidos en Fecha 11, preservando PRI[76] ya finalizado 16:0)
   // =========================================================================
-  console.log("\n3. Programando PRIMERA 11VA FECHA (7 partidos)...");
-  const priValues = docPrimera.fields.data.arrayValue.values;
+  const priVals = docPri.fields.data.arrayValue.values;
 
-  // Idx 71: Sábado 12-12-2026 11:20 | LOS PRIMOS (C4) vs CD NAPOLES (C2) | Vocal: MANCHESTER | Veedor: ALIANZA JUVENIL
-  applyScheduleKeepState(priValues[71].mapValue.fields, {
-    local: "LOS PRIMOS",
-    visitor: "CD NAPOLES",
+  // Sábado 12-12-2026 11:20 | LOS PRIMOS (C4) vs CD NAPOLES (C2) | Vocal: MANCHESTER | Veedor: ALIANZA JUVENIL -> Idx 71
+  applyScheduleKeepState(priVals[71].mapValue.fields, {
+    expectedLocal: "LOS PRIMOS",
+    expectedVisitor: "CD NAPOLES",
     camerinoLocal: "4",
     camerinoVisitor: "2",
     vocal: "MANCHESTER",
@@ -238,10 +243,10 @@ async function execute() {
     matchId: `${PRIMERA_ID}_71_LOSPRIMOS_CDNAPOLES`
   });
 
-  // Idx 74: Sábado 12-12-2026 13:00 | PALMEIRAS (C3) vs ALMAGUER (C1) | Vocal: LOS PRIMOS | Veedor: CD NAPOLES
-  applyScheduleKeepState(priValues[74].mapValue.fields, {
-    local: "PALMEIRAS",
-    visitor: "ALMAGUER",
+  // Sábado 12-12-2026 13:00 | PALMEIRAS (C3) vs ALMAGUER (C1) | Vocal: LOS PRIMOS | Veedor: CD NAPOLES -> Idx 74
+  applyScheduleKeepState(priVals[74].mapValue.fields, {
+    expectedLocal: "PALMEIRAS",
+    expectedVisitor: "ALMAGUER",
     camerinoLocal: "3",
     camerinoVisitor: "1",
     vocal: "LOS PRIMOS",
@@ -255,10 +260,10 @@ async function execute() {
     matchId: `${PRIMERA_ID}_74_PALMEIRAS_ALMAGUER`
   });
 
-  // Idx 75: Sábado 12-12-2026 16:20 | MARSELLA FC (C1) vs RIVER PLATE (C3) | Vocal: PALMEIRAS | Veedor: CHELSEA
-  applyScheduleKeepState(priValues[75].mapValue.fields, {
-    local: "MARSELLA FC",
-    visitor: "RIVER PLATE",
+  // Sábado 12-12-2026 16:20 | MARSELLA FC (C1) vs RIVER PLATE (C3) | Vocal: PALMEIRAS | Veedor: CHELSEA -> Idx 75
+  applyScheduleKeepState(priVals[75].mapValue.fields, {
+    expectedLocal: "MARSELLA FC",
+    expectedVisitor: "RIVER PLATE",
     camerinoLocal: "1",
     camerinoVisitor: "3",
     vocal: "PALMEIRAS",
@@ -272,10 +277,10 @@ async function execute() {
     matchId: `${PRIMERA_ID}_75_MARSELLAFC_RIVERPLATE`
   });
 
-  // Idx 76: Sábado 12-12-2026 19:40 | INTER (C1) vs CHELSEA (C3) | Vocal: VIEJA GUARDIA | Veedor: THE BABYS
-  applyScheduleKeepState(priValues[76].mapValue.fields, {
-    local: "INTER ",
-    visitor: "CHELSEA",
+  // Sábado 12-12-2026 19:40 | INTER (C1) vs CHELSEA (C3) | Vocal: VIEJA GUARDIA | Veedor: THE BABYS -> Idx 76 (FINALIZADO 16:0)
+  applyScheduleKeepState(priVals[76].mapValue.fields, {
+    expectedLocal: "INTER",
+    expectedVisitor: "CHELSEA",
     camerinoLocal: "1",
     camerinoVisitor: "3",
     vocal: "VIEJA GUARDIA",
@@ -289,10 +294,10 @@ async function execute() {
     matchId: `${PRIMERA_ID}_76_INTER_CHELSEA`
   });
 
-  // Idx 72: Domingo 13-12-2026 08:00 | LAKERS (C1) vs 3 DE JULIO (C3) | Vocal: AC LATINOS | Veedor: VENTANAS SC
-  applyScheduleKeepState(priValues[72].mapValue.fields, {
-    local: "LAKERS",
-    visitor: "3 DE JULIO ",
+  // Domingo 13-12-2026 08:00 | LAKERS (C1) vs 3 DE JULIO (C3) | Vocal: AC LATINOS | Veedor: VENTANAS SC -> Idx 72
+  applyScheduleKeepState(priVals[72].mapValue.fields, {
+    expectedLocal: "LAKERS",
+    expectedVisitor: "3 DE JULIO",
     camerinoLocal: "1",
     camerinoVisitor: "3",
     vocal: "AC LATINOS",
@@ -306,10 +311,10 @@ async function execute() {
     matchId: `${PRIMERA_ID}_72_LAKERS_3DEJULIO`
   });
 
-  // Idx 73: Domingo 13-12-2026 11:20 | SD ARGENTINA (C1) vs DINAMO (C3) | Vocal: DEP SPENCER | Veedor: PORTOVIEJO FC
-  applyScheduleKeepState(priValues[73].mapValue.fields, {
-    local: "SD ARGENTINA",
-    visitor: "DINAMO",
+  // Domingo 13-12-2026 11:20 | SD ARGENTINA (C1) vs DINAMO (C3) | Vocal: DEP SPENCER | Veedor: PORTOVIEJO FC -> Idx 73
+  applyScheduleKeepState(priVals[73].mapValue.fields, {
+    expectedLocal: "SD ARGENTINA",
+    expectedVisitor: "DINAMO",
     camerinoLocal: "1",
     camerinoVisitor: "3",
     vocal: "DEP SPENCER",
@@ -323,10 +328,10 @@ async function execute() {
     matchId: `${PRIMERA_ID}_73_SDARGENTINA_DINAMO`
   });
 
-  // Idx 70: Domingo 13-12-2026 16:20 | AC LATINOS (C2) vs AMAZONAS FC (C4) | Vocal: DNP FC | Veedor: PALMEIRAS
-  applyScheduleKeepState(priValues[70].mapValue.fields, {
-    local: "AC LATINOS",
-    visitor: "AMAZONAS FC",
+  // Domingo 13-12-2026 16:20 | AC LATINOS (C2) vs AMAZONAS FC (C4) | Vocal: DNP FC | Veedor: PALMEIRAS -> Idx 70
+  applyScheduleKeepState(priVals[70].mapValue.fields, {
+    expectedLocal: "AC LATINOS",
+    expectedVisitor: "AMAZONAS FC",
     camerinoLocal: "2",
     camerinoVisitor: "4",
     vocal: "DNP FC",
@@ -340,75 +345,55 @@ async function execute() {
     matchId: `${PRIMERA_ID}_70_ACLATINOS_AMAZONASFC`
   });
 
-  // Limpiar cualquier programación > J11 en PRIMERA
-  priValues.forEach((v, idx) => {
-    const f = v.mapValue.fields;
-    const j = parseInt(f.jornada?.integerValue || f.jornada?.stringValue) || 0;
-    if (j > 11 && f.isFinalized?.booleanValue !== true && (f.horaRealAsignada?.stringValue || f.fechaRealAsignadaText?.stringValue)) {
-      console.log(`  -> Limpiando programación > J11 en PRI ${idx}`);
-      clearScheduleFields(f);
-    }
-  });
-
-  await patchDoc(PRIMERA_ID, priValues);
-  console.log("✅ PRIMERA Fecha 11 guardado correctamente.");
+  await patchDoc(PRIMERA_ID, priVals);
+  console.log("✅ PRIMERA Fecha 11 guardado correctamente (7 partidos, preservando INTER vs CHELSEA 16:0).");
 
   // =========================================================================
-  // 4. MASTER: Preservar J10 (indices 0..2) y agregar los 2 partidos de Fecha 11 (indices 3..4)
+  // 3. MASTER (2 partidos en Fecha 11, preservando MAS[3] 1:8 y facturación MAS[3]/[4])
   // =========================================================================
-  console.log("\n4. Programando MASTER 11VA FECHA (2 partidos, preservando J10)...");
-  const masterValues = [...(docMaster.fields.data.arrayValue.values || [])];
+  const masVals = docMas.fields.data.arrayValue.values;
 
-  const masterF11Specs = [
-    {
-      idx: 3,
-      local: "VIEJA GUARDIA",
-      visitor: "THE BABYS",
-      camerinoLocal: "4",
-      camerinoVisitor: "2",
-      vocal: "INTER",
-      veedor: "CHELSEA",
-      hora: "18:00",
-      dia: "Sábado",
-      date: "2026-12-12",
-      jornada: 11,
-      category: "MASTER",
-      fixId: MASTER_DOC_ID,
-      matchId: `${MASTER_DOC_ID}_3_VIEJAGUARDIA_THEBABYS`
-    },
-    {
-      idx: 4,
-      local: "PALMEIRAS",
-      visitor: "DNP FC",
-      camerinoLocal: "1",
-      camerinoVisitor: "3",
-      vocal: "AMAZONAS FC",
-      veedor: "AC LATINOS",
-      hora: "14:40",
-      dia: "Domingo",
-      date: "2026-12-13",
-      jornada: 11,
-      category: "MASTER",
-      fixId: MASTER_DOC_ID,
-      matchId: `${MASTER_DOC_ID}_4_PALMEIRAS_DNPFC`
-    }
-  ];
-
-  masterF11Specs.forEach(spec => {
-    const existingFields = masterValues[spec.idx]?.mapValue?.fields
-      ? { ...masterValues[spec.idx].mapValue.fields }
-      : {};
-    applyScheduleKeepState(existingFields, spec);
-    masterValues[spec.idx] = { mapValue: { fields: existingFields } };
+  // Sábado 12-12-2026 18:00 | VIEJA GUARDIA (C4) vs THE BABYS (C2) | Vocal: INTER | Veedor: CHELSEA -> Idx 3
+  applyScheduleKeepState(masVals[3].mapValue.fields, {
+    expectedLocal: "VIEJA GUARDIA",
+    expectedVisitor: "THE BABYS",
+    camerinoLocal: "4",
+    camerinoVisitor: "2",
+    vocal: "INTER",
+    veedor: "CHELSEA",
+    hora: "18:00",
+    dia: "Sábado",
+    date: "2026-12-12",
+    jornada: 11,
+    category: "MASTER",
+    fixId: MASTER_DOC_ID,
+    matchId: `${MASTER_DOC_ID}_3_VIEJAGUARDIA_THEBABYS`
   });
 
-  await patchDoc(MASTER_DOC_ID, masterValues);
-  console.log("✅ MASTER Fecha 11 guardado correctamente.");
+  // Domingo 13-12-2026 14:40 | PALMEIRAS (C1) vs DNP FC (C3) | Vocal: AMAZONAS FC | Veedor: AC LATINOS -> Idx 4
+  applyScheduleKeepState(masVals[4].mapValue.fields, {
+    expectedLocal: "PALMEIRAS",
+    expectedVisitor: "DNP FC",
+    camerinoLocal: "1",
+    camerinoVisitor: "3",
+    vocal: "AMAZONAS FC",
+    veedor: "AC LATINOS",
+    hora: "14:40",
+    dia: "Domingo",
+    date: "2026-12-13",
+    jornada: 11,
+    category: "MASTER",
+    fixId: MASTER_DOC_ID,
+    matchId: `${MASTER_DOC_ID}_4_PALMEIRAS_DNPFC`
+  });
 
-  console.log("\n🎉 ¡11VA FECHA PROGRAMADA AL 100% EN FIRESTORE! 🎉");
+  await patchDoc(MASTER_DOC_ID, masVals);
+  console.log("✅ MASTER Fecha 11 guardado correctamente (2 partidos, preservando acta 1:8 y facturaciones).");
+
+  console.log("\n🎉 ¡11VA FECHA PROGRAMADA AL 100%! 🎉");
 }
 
-execute().catch(err => {
-  console.error("❌ ERROR DURANTE LA EJECUCIÓN:", err);
+run().catch(err => {
+  console.error("❌ ERROR:", err);
   process.exit(1);
 });

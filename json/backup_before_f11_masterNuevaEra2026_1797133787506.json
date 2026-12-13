@@ -1,0 +1,4609 @@
+{
+  "name": "projects/ldbaa-calificaciones/databases/(default)/documents/fixtures/masterNuevaEra2026",
+  "fields": {
+    "updatedAt": {
+      "timestampValue": "2026-12-13T00:58:02.364Z"
+    },
+    "championshipId": {
+      "stringValue": "p7eMp1ciqd67iQCiA4JV"
+    },
+    "data": {
+      "arrayValue": {
+        "values": [
+          {
+            "mapValue": {
+              "fields": {
+                "vocalReport": {
+                  "mapValue": {
+                    "fields": {
+                      "localTA": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            }
+                          ]
+                        }
+                      },
+                      "capSignatureLocal": {
+                        "stringValue": ""
+                      },
+                      "vocalName": {
+                        "stringValue": "Ronald Erreyes"
+                      },
+                      "startTime": {
+                        "stringValue": ""
+                      },
+                      "capSignatureVisitor": {
+                        "stringValue": "Luis Salazar "
+                      },
+                      "visitorChecks": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "booleanValue": true
+                            },
+                            {
+                              "booleanValue": true
+                            },
+                            {
+                              "booleanValue": true
+                            },
+                            {
+                              "booleanValue": false
+                            },
+                            {
+                              "booleanValue": true
+                            },
+                            {
+                              "booleanValue": false
+                            }
+                          ]
+                        }
+                      },
+                      "capNoVisitor": {
+                        "stringValue": "17"
+                      },
+                      "observations": {
+                        "stringValue": "El partido no se juega ya que no hay árbitro ni el equipo vieja guardia, solo un equipo se presenta estudiantes con 6 jugadores en cancha. Estudiantes paga la vocalía."
+                      },
+                      "vocalSignature": {
+                        "stringValue": "13"
+                      },
+                      "visitorTR": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            }
+                          ]
+                        }
+                      },
+                      "vocalClub": {
+                        "stringValue": "Sd Argentina"
+                      },
+                      "visitorTA": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            }
+                          ]
+                        }
+                      },
+                      "capNoLocal": {
+                        "stringValue": ""
+                      },
+                      "localChecks": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "booleanValue": false
+                            },
+                            {
+                              "booleanValue": false
+                            },
+                            {
+                              "booleanValue": false
+                            },
+                            {
+                              "booleanValue": false
+                            },
+                            {
+                              "booleanValue": false
+                            },
+                            {
+                              "booleanValue": false
+                            }
+                          ]
+                        }
+                      },
+                      "localTR": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "time": {
+                  "stringValue": "13:00"
+                },
+                "playersVisitor": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "goles": {
+                              "integerValue": "0"
+                            },
+                            "name": {
+                              "stringValue": "EDWIN CANDO"
+                            },
+                            "num": {
+                              "stringValue": "10"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            },
+                            "goles": {
+                              "integerValue": "0"
+                            },
+                            "num": {
+                              "stringValue": "1"
+                            },
+                            "name": {
+                              "stringValue": "BACILIO USHIGUS"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "goles": {
+                              "integerValue": "0"
+                            },
+                            "num": {
+                              "stringValue": "23"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "name": {
+                              "stringValue": "CÉSAR AREVALO"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "name": {
+                              "stringValue": "JORGE TIPAN"
+                            },
+                            "num": {
+                              "stringValue": "6"
+                            },
+                            "goles": {
+                              "integerValue": "0"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "num": {
+                              "stringValue": "17"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            },
+                            "name": {
+                              "stringValue": "LUIS SALAZAR"
+                            },
+                            "goles": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "ta": {
+                              "integerValue": "0"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "name": {
+                              "stringValue": "FREDY HURTADO"
+                            },
+                            "goles": {
+                              "integerValue": "0"
+                            },
+                            "num": {
+                              "stringValue": "15"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "vocal": {
+                  "stringValue": "SD ARGENTINA"
+                },
+                "billingVisitor": {
+                  "mapValue": {
+                    "fields": {
+                      "timestamp": {
+                        "timestampValue": "2026-12-05T14:42:16.720Z"
+                      },
+                      "ta": {
+                        "mapValue": {
+                          "fields": {
+                            "count": {
+                              "integerValue": "0"
+                            },
+                            "players": {
+                              "arrayValue": {}
+                            },
+                            "val": {
+                              "doubleValue": 0.5
+                            }
+                          }
+                        }
+                      },
+                      "isLocal": {
+                        "booleanValue": false
+                      },
+                      "category": {
+                        "stringValue": "MASTER"
+                      },
+                      "arb": {
+                        "integerValue": "9"
+                      },
+                      "invoiceId": {
+                        "stringValue": "001-001-000000246"
+                      },
+                      "jornada": {
+                        "integerValue": "10"
+                      },
+                      "championshipId": {
+                        "stringValue": "p7eMp1ciqd67iQCiA4JV"
+                      },
+                      "can": {
+                        "integerValue": "2"
+                      },
+                      "team": {
+                        "stringValue": "ESTUDIANTES"
+                      },
+                      "opponent": {
+                        "stringValue": "VIEJA GUARDIA"
+                      },
+                      "tr": {
+                        "mapValue": {
+                          "fields": {
+                            "val": {
+                              "integerValue": "1"
+                            },
+                            "players": {
+                              "arrayValue": {}
+                            },
+                            "count": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      "extras": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "mapValue": {
+                                "fields": {
+                                  "totalCuotas": {
+                                    "integerValue": "1"
+                                  },
+                                  "baseDesc": {
+                                    "stringValue": "inscripción 1-3"
+                                  },
+                                  "sanctionId": {
+                                    "stringValue": ""
+                                  },
+                                  "cuotaActual": {
+                                    "integerValue": "1"
+                                  },
+                                  "desc": {
+                                    "stringValue": "inscripción 1-3"
+                                  },
+                                  "isFinanced": {
+                                    "booleanValue": false
+                                  },
+                                  "val": {
+                                    "integerValue": "5"
+                                  },
+                                  "originalVal": {
+                                    "integerValue": "5"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "total": {
+                        "doubleValue": 16.5
+                      },
+                      "cem": {
+                        "doubleValue": 0.5
+                      },
+                      "matchId": {
+                        "stringValue": "masterNuevaEra2026_0_VIEJAGUARDIA_ESTUDIANTES"
+                      },
+                      "whatsapp": {
+                        "stringValue": ""
+                      }
+                    }
+                  }
+                },
+                "vedorReport": {
+                  "mapValue": {
+                    "fields": {
+                      "observaciones": {
+                        "stringValue": "El partido comienza a la hora indicada se presenta el equipo estudiantes pero no se presenta el señor arbitro y tampoco el equipo vieja guardia "
+                      },
+                      "club": {
+                        "stringValue": "Nápoles "
+                      },
+                      "nombre": {
+                        "stringValue": "Kevin Tonato"
+                      }
+                    }
+                  }
+                },
+                "tag": {
+                  "stringValue": "1ra Vuelta (Fecha 10)"
+                },
+                "refereeReport": {
+                  "mapValue": {
+                    "fields": {
+                      "visitor": {
+                        "mapValue": {
+                          "fields": {
+                            "tr": {
+                              "arrayValue": {
+                                "values": [
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "ta": {
+                              "arrayValue": {
+                                "values": [
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "goles": {
+                              "arrayValue": {
+                                "values": [
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "cant": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "cant": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "cant": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "cant": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "cant": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "cant": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "local": {
+                        "mapValue": {
+                          "fields": {
+                            "ta": {
+                              "arrayValue": {
+                                "values": [
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "goles": {
+                              "arrayValue": {
+                                "values": [
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "cant": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "cant": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "cant": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "cant": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "cant": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "cant": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "tr": {
+                              "arrayValue": {
+                                "values": [
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "observations": {
+                        "stringValue": ""
+                      },
+                      "judgeName": {
+                        "stringValue": ""
+                      },
+                      "judgeSignature": {
+                        "stringValue": ""
+                      },
+                      "judgeRating": {
+                        "stringValue": ""
+                      }
+                    }
+                  }
+                },
+                "golesVisitor": {
+                  "integerValue": "0"
+                },
+                "local": {
+                  "stringValue": "VIEJA GUARDIA"
+                },
+                "vocalAsignado": {
+                  "stringValue": "SD ARGENTINA"
+                },
+                "jornada": {
+                  "integerValue": "10"
+                },
+                "mesa": {
+                  "stringValue": "Mesa 1"
+                },
+                "_cat": {
+                  "stringValue": "MASTER"
+                },
+                "isFinalized": {
+                  "booleanValue": true
+                },
+                "changesLocal": {
+                  "arrayValue": {}
+                },
+                "camerinoLocal": {
+                  "stringValue": "3"
+                },
+                "veedorAsignado": {
+                  "stringValue": "CD NAPOLES"
+                },
+                "veedor": {
+                  "stringValue": "CD NAPOLES"
+                },
+                "cancha": {
+                  "stringValue": "Liga Barrial Argelia Alta"
+                },
+                "dia": {
+                  "stringValue": "Domingo"
+                },
+                "hora": {
+                  "stringValue": "13:00"
+                },
+                "billingLocal": {
+                  "mapValue": {
+                    "fields": {
+                      "ta": {
+                        "mapValue": {
+                          "fields": {
+                            "players": {
+                              "arrayValue": {}
+                            },
+                            "val": {
+                              "doubleValue": 0.5
+                            },
+                            "count": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      "championshipId": {
+                        "stringValue": "p7eMp1ciqd67iQCiA4JV"
+                      },
+                      "jornada": {
+                        "integerValue": "10"
+                      },
+                      "cem": {
+                        "doubleValue": 0.5
+                      },
+                      "total": {
+                        "doubleValue": 16.5
+                      },
+                      "category": {
+                        "stringValue": "MASTER"
+                      },
+                      "isLocal": {
+                        "booleanValue": true
+                      },
+                      "invoiceId": {
+                        "stringValue": "001-001-000000245"
+                      },
+                      "team": {
+                        "stringValue": "VIEJA GUARDIA"
+                      },
+                      "matchId": {
+                        "stringValue": "masterNuevaEra2026_0_VIEJAGUARDIA_ESTUDIANTES"
+                      },
+                      "tr": {
+                        "mapValue": {
+                          "fields": {
+                            "count": {
+                              "integerValue": "0"
+                            },
+                            "players": {
+                              "arrayValue": {}
+                            },
+                            "val": {
+                              "integerValue": "1"
+                            }
+                          }
+                        }
+                      },
+                      "whatsapp": {
+                        "stringValue": ""
+                      },
+                      "arb": {
+                        "integerValue": "9"
+                      },
+                      "can": {
+                        "integerValue": "2"
+                      },
+                      "extras": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "mapValue": {
+                                "fields": {
+                                  "val": {
+                                    "integerValue": "5"
+                                  },
+                                  "totalCuotas": {
+                                    "integerValue": "1"
+                                  },
+                                  "isFinanced": {
+                                    "booleanValue": false
+                                  },
+                                  "baseDesc": {
+                                    "stringValue": "inscripción 1-3"
+                                  },
+                                  "desc": {
+                                    "stringValue": "inscripción 1-3"
+                                  },
+                                  "originalVal": {
+                                    "integerValue": "5"
+                                  },
+                                  "sanctionId": {
+                                    "stringValue": ""
+                                  },
+                                  "cuotaActual": {
+                                    "integerValue": "1"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "timestamp": {
+                        "timestampValue": "2026-12-05T14:41:09.137Z"
+                      },
+                      "opponent": {
+                        "stringValue": "ESTUDIANTES"
+                      }
+                    }
+                  }
+                },
+                "date": {
+                  "stringValue": "2026-12-06"
+                },
+                "matchId": {
+                  "stringValue": "masterNuevaEra2026_0_VIEJAGUARDIA_ESTUDIANTES"
+                },
+                "golesLocal": {
+                  "integerValue": "0"
+                },
+                "liveStatus": {
+                  "mapValue": {
+                    "fields": {
+                      "lastUpdate": {
+                        "stringValue": "2026-12-08T00:04:27.046Z"
+                      },
+                      "scoreVisitor": {
+                        "integerValue": "0"
+                      },
+                      "period": {
+                        "stringValue": "1T"
+                      },
+                      "isLive": {
+                        "booleanValue": false
+                      },
+                      "seconds": {
+                        "integerValue": "0"
+                      },
+                      "scoreLocal": {
+                        "integerValue": "0"
+                      },
+                      "events": {
+                        "arrayValue": {}
+                      },
+                      "minute": {
+                        "stringValue": "1'"
+                      }
+                    }
+                  }
+                },
+                "etiqueta": {
+                  "stringValue": "1ra Vuelta (Fecha 10)"
+                },
+                "visitor": {
+                  "stringValue": "ESTUDIANTES"
+                },
+                "playersLocal": {
+                  "arrayValue": {}
+                },
+                "fecha": {
+                  "stringValue": "Etapa 10"
+                },
+                "_fixId": {
+                  "stringValue": "masterNuevaEra2026"
+                },
+                "horaRealAsignada": {
+                  "stringValue": "13:00"
+                },
+                "changesVisitor": {
+                  "arrayValue": {}
+                },
+                "fechaRealAsignadaText": {
+                  "stringValue": "Domingo"
+                },
+                "isRest": {
+                  "booleanValue": false
+                },
+                "camerinoVisitor": {
+                  "stringValue": "1"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "isFinalized": {
+                  "booleanValue": true
+                },
+                "visitor": {
+                  "stringValue": "PALMEIRAS"
+                },
+                "billingLocal": {
+                  "mapValue": {
+                    "fields": {
+                      "category": {
+                        "stringValue": "MASTER"
+                      },
+                      "matchId": {
+                        "stringValue": "masterNuevaEra2026_1_RENEGADOS_PALMEIRAS"
+                      },
+                      "timestamp": {
+                        "timestampValue": "2026-12-05T14:43:33.177Z"
+                      },
+                      "cem": {
+                        "doubleValue": 0.5
+                      },
+                      "ta": {
+                        "mapValue": {
+                          "fields": {
+                            "val": {
+                              "doubleValue": 0.5
+                            },
+                            "players": {
+                              "arrayValue": {}
+                            },
+                            "count": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      "extras": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "mapValue": {
+                                "fields": {
+                                  "originalVal": {
+                                    "integerValue": "5"
+                                  },
+                                  "sanctionId": {
+                                    "stringValue": ""
+                                  },
+                                  "cuotaActual": {
+                                    "integerValue": "1"
+                                  },
+                                  "baseDesc": {
+                                    "stringValue": "inscripción 1-3"
+                                  },
+                                  "val": {
+                                    "integerValue": "5"
+                                  },
+                                  "totalCuotas": {
+                                    "integerValue": "1"
+                                  },
+                                  "isFinanced": {
+                                    "booleanValue": false
+                                  },
+                                  "desc": {
+                                    "stringValue": "inscripción 1-3"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "invoiceId": {
+                        "stringValue": "001-001-000000247"
+                      },
+                      "total": {
+                        "doubleValue": 16.5
+                      },
+                      "championshipId": {
+                        "stringValue": "p7eMp1ciqd67iQCiA4JV"
+                      },
+                      "jornada": {
+                        "integerValue": "10"
+                      },
+                      "team": {
+                        "stringValue": "RENEGADOS"
+                      },
+                      "opponent": {
+                        "stringValue": "PALMEIRAS"
+                      },
+                      "can": {
+                        "integerValue": "2"
+                      },
+                      "arb": {
+                        "integerValue": "9"
+                      },
+                      "whatsapp": {
+                        "stringValue": ""
+                      },
+                      "tr": {
+                        "mapValue": {
+                          "fields": {
+                            "players": {
+                              "arrayValue": {}
+                            },
+                            "val": {
+                              "integerValue": "1"
+                            },
+                            "count": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      "isLocal": {
+                        "booleanValue": true
+                      }
+                    }
+                  }
+                },
+                "tag": {
+                  "stringValue": "1ra Vuelta (Fecha 10)"
+                },
+                "vedorReport": {
+                  "mapValue": {
+                    "fields": {
+                      "observaciones": {
+                        "stringValue": ""
+                      },
+                      "nombre": {
+                        "stringValue": ""
+                      },
+                      "club": {
+                        "stringValue": ""
+                      }
+                    }
+                  }
+                },
+                "veedor": {
+                  "stringValue": "DNP F.C"
+                },
+                "golesLocal": {
+                  "integerValue": "0"
+                },
+                "fecha": {
+                  "stringValue": "Etapa 10"
+                },
+                "date": {
+                  "stringValue": "2026-12-06"
+                },
+                "playersLocal": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "num": {
+                              "stringValue": "11"
+                            },
+                            "goles": {
+                              "integerValue": "0"
+                            },
+                            "name": {
+                              "stringValue": "JORGE CERNA"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "goles": {
+                              "integerValue": "0"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            },
+                            "name": {
+                              "stringValue": "PAOLO LIMA"
+                            },
+                            "num": {
+                              "stringValue": "26"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "goles": {
+                              "integerValue": "0"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "name": {
+                              "stringValue": "MARCELO CHAVES"
+                            },
+                            "num": {
+                              "stringValue": "9"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "ta": {
+                              "integerValue": "0"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "goles": {
+                              "integerValue": "0"
+                            },
+                            "num": {
+                              "stringValue": "7"
+                            },
+                            "name": {
+                              "stringValue": "WILSON VALVERDE"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "num": {
+                              "stringValue": "32"
+                            },
+                            "goles": {
+                              "integerValue": "0"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            },
+                            "name": {
+                              "stringValue": "EUCLIDES VALLADARES"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "name": {
+                              "stringValue": "VICTOR CHAVES"
+                            },
+                            "num": {
+                              "stringValue": "1"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            },
+                            "goles": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "name": {
+                              "stringValue": "DAVID VALLARES"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            },
+                            "goles": {
+                              "integerValue": "0"
+                            },
+                            "num": {
+                              "stringValue": "20"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "name": {
+                              "stringValue": "EDISON BEJARANO"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            },
+                            "num": {
+                              "stringValue": "10"
+                            },
+                            "goles": {
+                              "integerValue": "0"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "ta": {
+                              "integerValue": "0"
+                            },
+                            "goles": {
+                              "integerValue": "0"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "name": {
+                              "stringValue": "MARCOS MALAGON"
+                            },
+                            "num": {
+                              "stringValue": "8"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "hora": {
+                  "stringValue": "14:40"
+                },
+                "matchId": {
+                  "stringValue": "masterNuevaEra2026_1_RENEGADOS_PALMEIRAS"
+                },
+                "changesVisitor": {
+                  "arrayValue": {}
+                },
+                "vocalReport": {
+                  "mapValue": {
+                    "fields": {
+                      "vocalClub": {
+                        "stringValue": "Dnp"
+                      },
+                      "visitorTA": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            }
+                          ]
+                        }
+                      },
+                      "localChecks": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "booleanValue": true
+                            },
+                            {
+                              "booleanValue": false
+                            },
+                            {
+                              "booleanValue": true
+                            },
+                            {
+                              "booleanValue": false
+                            },
+                            {
+                              "booleanValue": true
+                            },
+                            {
+                              "booleanValue": false
+                            }
+                          ]
+                        }
+                      },
+                      "localTR": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            }
+                          ]
+                        }
+                      },
+                      "visitorTR": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            }
+                          ]
+                        }
+                      },
+                      "vocalSignature": {
+                        "stringValue": "Josue"
+                      },
+                      "capSignatureLocal": {
+                        "stringValue": "Luis chaves"
+                      },
+                      "capNoLocal": {
+                        "stringValue": "9"
+                      },
+                      "localTA": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            }
+                          ]
+                        }
+                      },
+                      "capNoVisitor": {
+                        "stringValue": ""
+                      },
+                      "observations": {
+                        "stringValue": "No se presenta palmeiras culminado los 10 minutos de espera"
+                      },
+                      "visitorChecks": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "booleanValue": false
+                            },
+                            {
+                              "booleanValue": false
+                            },
+                            {
+                              "booleanValue": false
+                            },
+                            {
+                              "booleanValue": false
+                            },
+                            {
+                              "booleanValue": false
+                            },
+                            {
+                              "booleanValue": false
+                            }
+                          ]
+                        }
+                      },
+                      "capSignatureVisitor": {
+                        "stringValue": ""
+                      },
+                      "startTime": {
+                        "stringValue": "14:50"
+                      },
+                      "vocalName": {
+                        "stringValue": "Josué ayon "
+                      }
+                    }
+                  }
+                },
+                "camerinoVisitor": {
+                  "stringValue": "4"
+                },
+                "fechaRealAsignadaText": {
+                  "stringValue": "Domingo"
+                },
+                "liveStatus": {
+                  "mapValue": {
+                    "fields": {
+                      "scoreLocal": {
+                        "integerValue": "0"
+                      },
+                      "seconds": {
+                        "integerValue": "0"
+                      },
+                      "events": {
+                        "arrayValue": {}
+                      },
+                      "minute": {
+                        "stringValue": "1'"
+                      },
+                      "scoreVisitor": {
+                        "integerValue": "0"
+                      },
+                      "lastUpdate": {
+                        "stringValue": "2026-12-08T00:04:08.195Z"
+                      },
+                      "period": {
+                        "stringValue": "1T"
+                      },
+                      "isLive": {
+                        "booleanValue": false
+                      }
+                    }
+                  }
+                },
+                "mesa": {
+                  "stringValue": "Mesa 1"
+                },
+                "playersVisitor": {
+                  "arrayValue": {}
+                },
+                "jornada": {
+                  "integerValue": "10"
+                },
+                "_fixId": {
+                  "stringValue": "masterNuevaEra2026"
+                },
+                "isRest": {
+                  "booleanValue": false
+                },
+                "_cat": {
+                  "stringValue": "MASTER"
+                },
+                "vocal": {
+                  "stringValue": "THE BABYS"
+                },
+                "billingVisitor": {
+                  "mapValue": {
+                    "fields": {
+                      "isLocal": {
+                        "booleanValue": false
+                      },
+                      "championshipId": {
+                        "stringValue": "p7eMp1ciqd67iQCiA4JV"
+                      },
+                      "whatsapp": {
+                        "stringValue": ""
+                      },
+                      "invoiceId": {
+                        "stringValue": "001-001-000000248"
+                      },
+                      "opponent": {
+                        "stringValue": "RENEGADOS"
+                      },
+                      "tr": {
+                        "mapValue": {
+                          "fields": {
+                            "players": {
+                              "arrayValue": {}
+                            },
+                            "count": {
+                              "integerValue": "0"
+                            },
+                            "val": {
+                              "integerValue": "1"
+                            }
+                          }
+                        }
+                      },
+                      "arb": {
+                        "integerValue": "9"
+                      },
+                      "can": {
+                        "integerValue": "2"
+                      },
+                      "total": {
+                        "doubleValue": 16.5
+                      },
+                      "timestamp": {
+                        "timestampValue": "2026-12-05T14:44:29.216Z"
+                      },
+                      "jornada": {
+                        "integerValue": "10"
+                      },
+                      "extras": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "mapValue": {
+                                "fields": {
+                                  "totalCuotas": {
+                                    "integerValue": "1"
+                                  },
+                                  "baseDesc": {
+                                    "stringValue": "inscripción 1-3"
+                                  },
+                                  "sanctionId": {
+                                    "stringValue": ""
+                                  },
+                                  "desc": {
+                                    "stringValue": "inscripción 1-3"
+                                  },
+                                  "cuotaActual": {
+                                    "integerValue": "1"
+                                  },
+                                  "originalVal": {
+                                    "integerValue": "5"
+                                  },
+                                  "isFinanced": {
+                                    "booleanValue": false
+                                  },
+                                  "val": {
+                                    "integerValue": "5"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "team": {
+                        "stringValue": "PALMEIRAS"
+                      },
+                      "cem": {
+                        "doubleValue": 0.5
+                      },
+                      "ta": {
+                        "mapValue": {
+                          "fields": {
+                            "count": {
+                              "integerValue": "0"
+                            },
+                            "players": {
+                              "arrayValue": {}
+                            },
+                            "val": {
+                              "doubleValue": 0.5
+                            }
+                          }
+                        }
+                      },
+                      "category": {
+                        "stringValue": "MASTER"
+                      },
+                      "matchId": {
+                        "stringValue": "masterNuevaEra2026_1_RENEGADOS_PALMEIRAS"
+                      }
+                    }
+                  }
+                },
+                "local": {
+                  "stringValue": "RENEGADOS"
+                },
+                "cancha": {
+                  "stringValue": "Liga Barrial Argelia Alta"
+                },
+                "golesVisitor": {
+                  "integerValue": "0"
+                },
+                "camerinoLocal": {
+                  "stringValue": "2"
+                },
+                "time": {
+                  "stringValue": "14:40"
+                },
+                "etiqueta": {
+                  "stringValue": "1ra Vuelta (Fecha 10)"
+                },
+                "refereeReport": {
+                  "mapValue": {
+                    "fields": {
+                      "visitor": {
+                        "mapValue": {
+                          "fields": {
+                            "goles": {
+                              "arrayValue": {
+                                "values": [
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "cant": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "cant": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "cant": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "cant": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "cant": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "cant": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "ta": {
+                              "arrayValue": {
+                                "values": [
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "tr": {
+                              "arrayValue": {
+                                "values": [
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "judgeRating": {
+                        "stringValue": "6"
+                      },
+                      "judgeName": {
+                        "stringValue": "Edison sequipay"
+                      },
+                      "local": {
+                        "mapValue": {
+                          "fields": {
+                            "ta": {
+                              "arrayValue": {
+                                "values": [
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "goles": {
+                              "arrayValue": {
+                                "values": [
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "cant": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "cant": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "cant": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "cant": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "cant": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "cant": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "tr": {
+                              "arrayValue": {
+                                "values": [
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "observations": {
+                        "stringValue": "No se presenta palmeiras"
+                      },
+                      "judgeSignature": {
+                        "stringValue": "Edison"
+                      }
+                    }
+                  }
+                },
+                "dia": {
+                  "stringValue": "Domingo"
+                },
+                "vocalAsignado": {
+                  "stringValue": "THE BABYS"
+                },
+                "changesLocal": {
+                  "arrayValue": {}
+                },
+                "horaRealAsignada": {
+                  "stringValue": "14:40"
+                },
+                "veedorAsignado": {
+                  "stringValue": "DNP F.C"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "fecha": {
+                  "stringValue": "Etapa 10"
+                },
+                "mesa": {
+                  "stringValue": "Mesa 1"
+                },
+                "visitor": {
+                  "stringValue": "DNP F.C"
+                },
+                "tag": {
+                  "stringValue": "1ra Vuelta (Fecha 10)"
+                },
+                "_cat": {
+                  "stringValue": "MASTER"
+                },
+                "fechaRealAsignadaText": {
+                  "stringValue": "Domingo"
+                },
+                "etiqueta": {
+                  "stringValue": "1ra Vuelta (Fecha 10)"
+                },
+                "time": {
+                  "stringValue": "16:20"
+                },
+                "camerinoVisitor": {
+                  "stringValue": "1"
+                },
+                "veedor": {
+                  "stringValue": "RENEGADOS"
+                },
+                "matchId": {
+                  "stringValue": "masterNuevaEra2026_2_THEBABYS_DNPFC"
+                },
+                "liveStatus": {
+                  "mapValue": {
+                    "fields": {
+                      "lastUpdate": {
+                        "stringValue": "2026-12-03T03:37:17.448Z"
+                      },
+                      "scoreVisitor": {
+                        "integerValue": "0"
+                      },
+                      "seconds": {
+                        "integerValue": "0"
+                      },
+                      "period": {
+                        "stringValue": "1T"
+                      },
+                      "isLive": {
+                        "booleanValue": false
+                      },
+                      "events": {
+                        "arrayValue": {}
+                      },
+                      "minute": {
+                        "stringValue": "1'"
+                      },
+                      "scoreLocal": {
+                        "integerValue": "0"
+                      }
+                    }
+                  }
+                },
+                "horaRealAsignada": {
+                  "stringValue": "16:20"
+                },
+                "local": {
+                  "stringValue": "THE BABYS"
+                },
+                "cancha": {
+                  "stringValue": "Liga Barrial Argelia Alta"
+                },
+                "vocalAsignado": {
+                  "stringValue": "PALMEIRAS"
+                },
+                "veedorAsignado": {
+                  "stringValue": "RENEGADOS"
+                },
+                "camerinoLocal": {
+                  "stringValue": "3"
+                },
+                "golesLocal": {
+                  "nullValue": null
+                },
+                "jornada": {
+                  "integerValue": "10"
+                },
+                "date": {
+                  "stringValue": "2026-12-06"
+                },
+                "hora": {
+                  "stringValue": "16:20"
+                },
+                "_fixId": {
+                  "stringValue": "masterNuevaEra2026"
+                },
+                "golesVisitor": {
+                  "nullValue": null
+                },
+                "isRest": {
+                  "booleanValue": false
+                },
+                "dia": {
+                  "stringValue": "Domingo"
+                },
+                "isFinalized": {
+                  "booleanValue": false
+                },
+                "vocal": {
+                  "stringValue": "PALMEIRAS"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "mesa": {
+                  "stringValue": "Mesa 1"
+                },
+                "veedorAsignado": {
+                  "stringValue": "CHELSEA"
+                },
+                "vocalAsignado": {
+                  "stringValue": "INTER"
+                },
+                "changesLocal": {
+                  "arrayValue": {}
+                },
+                "vocal": {
+                  "stringValue": "INTER"
+                },
+                "refereeReport": {
+                  "mapValue": {
+                    "fields": {
+                      "judgeRating": {
+                        "stringValue": "7"
+                      },
+                      "local": {
+                        "mapValue": {
+                          "fields": {
+                            "ta": {
+                              "arrayValue": {
+                                "values": [
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": "33"
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": "16"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "goles": {
+                              "arrayValue": {
+                                "values": [
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": "17"
+                                        },
+                                        "cant": {
+                                          "stringValue": "1"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "cant": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "cant": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "cant": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "cant": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "cant": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "tr": {
+                              "arrayValue": {
+                                "values": [
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "observations": {
+                        "stringValue": "Sin novedad "
+                      },
+                      "judgeSignature": {
+                        "stringValue": "Victor"
+                      },
+                      "judgeName": {
+                        "stringValue": "Víctor guayta"
+                      },
+                      "visitor": {
+                        "mapValue": {
+                          "fields": {
+                            "ta": {
+                              "arrayValue": {
+                                "values": [
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": "8"
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": "7"
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "goles": {
+                              "arrayValue": {
+                                "values": [
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "cant": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "cant": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "cant": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "cant": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "cant": {
+                                          "stringValue": ""
+                                        },
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "cant": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "tr": {
+                              "arrayValue": {
+                                "values": [
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": "2"
+                                        },
+                                        "dorsal": {
+                                          "stringValue": "9"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": "3"
+                                        },
+                                        "dorsal": {
+                                          "stringValue": "10"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": "2"
+                                        },
+                                        "dorsal": {
+                                          "stringValue": "8"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "motivo": {
+                                          "stringValue": "1"
+                                        },
+                                        "dorsal": {
+                                          "stringValue": "30"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "mapValue": {
+                                      "fields": {
+                                        "dorsal": {
+                                          "stringValue": ""
+                                        },
+                                        "motivo": {
+                                          "stringValue": ""
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "tag": {
+                  "stringValue": "1ra Vuelta (Fecha 11)"
+                },
+                "camerinoVisitor": {
+                  "stringValue": "2"
+                },
+                "camerinoLocal": {
+                  "stringValue": "4"
+                },
+                "_cat": {
+                  "stringValue": "MASTER"
+                },
+                "billingVisitor": {
+                  "mapValue": {
+                    "fields": {
+                      "can": {
+                        "integerValue": "2"
+                      },
+                      "arb": {
+                        "integerValue": "9"
+                      },
+                      "whatsapp": {
+                        "stringValue": ""
+                      },
+                      "total": {
+                        "doubleValue": 16.5
+                      },
+                      "extras": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "mapValue": {
+                                "fields": {
+                                  "isFinanced": {
+                                    "booleanValue": false
+                                  },
+                                  "cuotaActual": {
+                                    "integerValue": "1"
+                                  },
+                                  "val": {
+                                    "integerValue": "5"
+                                  },
+                                  "originalVal": {
+                                    "integerValue": "5"
+                                  },
+                                  "baseDesc": {
+                                    "stringValue": "Inscripción 2-3"
+                                  },
+                                  "desc": {
+                                    "stringValue": "Inscripción 2-3"
+                                  },
+                                  "totalCuotas": {
+                                    "integerValue": "1"
+                                  },
+                                  "sanctionId": {
+                                    "stringValue": ""
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "opponent": {
+                        "stringValue": "VIEJA GUARDIA"
+                      },
+                      "matchId": {
+                        "stringValue": "masterNuevaEra2026_3_VIEJAGUARDIA_THEBABYS"
+                      },
+                      "tr": {
+                        "mapValue": {
+                          "fields": {
+                            "count": {
+                              "integerValue": "0"
+                            },
+                            "val": {
+                              "integerValue": "1"
+                            },
+                            "players": {
+                              "arrayValue": {}
+                            }
+                          }
+                        }
+                      },
+                      "cem": {
+                        "doubleValue": 0.5
+                      },
+                      "championshipId": {
+                        "stringValue": "p7eMp1ciqd67iQCiA4JV"
+                      },
+                      "isLocal": {
+                        "booleanValue": false
+                      },
+                      "timestamp": {
+                        "timestampValue": "2026-12-12T05:09:33.946Z"
+                      },
+                      "team": {
+                        "stringValue": "THE BABYS"
+                      },
+                      "invoiceId": {
+                        "stringValue": "001-001-000000262"
+                      },
+                      "ta": {
+                        "mapValue": {
+                          "fields": {
+                            "val": {
+                              "doubleValue": 0.5
+                            },
+                            "players": {
+                              "arrayValue": {}
+                            },
+                            "count": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      "category": {
+                        "stringValue": "MASTER"
+                      },
+                      "jornada": {
+                        "integerValue": "11"
+                      }
+                    }
+                  }
+                },
+                "golesVisitor": {
+                  "integerValue": "8"
+                },
+                "jornada": {
+                  "integerValue": "11"
+                },
+                "fechaRealAsignadaText": {
+                  "stringValue": "S��bado"
+                },
+                "liveStatus": {
+                  "mapValue": {
+                    "fields": {
+                      "scoreLocal": {
+                        "integerValue": "1"
+                      },
+                      "seconds": {
+                        "integerValue": "2280"
+                      },
+                      "minute": {
+                        "stringValue": "39'"
+                      },
+                      "events": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "mapValue": {
+                                "fields": {
+                                  "period": {
+                                    "stringValue": "1T"
+                                  },
+                                  "team": {
+                                    "stringValue": "VIEJA GUARDIA"
+                                  },
+                                  "count": {
+                                    "integerValue": "1"
+                                  },
+                                  "isLocal": {
+                                    "booleanValue": true
+                                  },
+                                  "player": {
+                                    "stringValue": "#33 JUAN TELLO"
+                                  },
+                                  "minute": {
+                                    "stringValue": "39'"
+                                  },
+                                  "type": {
+                                    "stringValue": "AMARILLA"
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "mapValue": {
+                                "fields": {
+                                  "type": {
+                                    "stringValue": "GOL"
+                                  },
+                                  "period": {
+                                    "stringValue": "1T"
+                                  },
+                                  "player": {
+                                    "stringValue": "#17 JAIME ABAD"
+                                  },
+                                  "minute": {
+                                    "stringValue": "39'"
+                                  },
+                                  "isLocal": {
+                                    "booleanValue": true
+                                  },
+                                  "count": {
+                                    "integerValue": "1"
+                                  },
+                                  "team": {
+                                    "stringValue": "VIEJA GUARDIA"
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "mapValue": {
+                                "fields": {
+                                  "type": {
+                                    "stringValue": "CAMBIO"
+                                  },
+                                  "period": {
+                                    "stringValue": "1T"
+                                  },
+                                  "player": {
+                                    "stringValue": "Entra #17 JAIME ABAD por #1"
+                                  },
+                                  "minute": {
+                                    "stringValue": "39'"
+                                  },
+                                  "isLocal": {
+                                    "booleanValue": true
+                                  },
+                                  "team": {
+                                    "stringValue": "VIEJA GUARDIA"
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "mapValue": {
+                                "fields": {
+                                  "team": {
+                                    "stringValue": "THE BABYS"
+                                  },
+                                  "minute": {
+                                    "stringValue": "39'"
+                                  },
+                                  "player": {
+                                    "stringValue": "#30 GERARDO CHICAIZA"
+                                  },
+                                  "type": {
+                                    "stringValue": "GOL"
+                                  },
+                                  "count": {
+                                    "integerValue": "1"
+                                  },
+                                  "period": {
+                                    "stringValue": "1T"
+                                  },
+                                  "isLocal": {
+                                    "booleanValue": false
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "mapValue": {
+                                "fields": {
+                                  "type": {
+                                    "stringValue": "CAMBIO"
+                                  },
+                                  "isLocal": {
+                                    "booleanValue": false
+                                  },
+                                  "player": {
+                                    "stringValue": "Entra #30 GERARDO CHICAIZA por #1"
+                                  },
+                                  "minute": {
+                                    "stringValue": "39'"
+                                  },
+                                  "team": {
+                                    "stringValue": "THE BABYS"
+                                  },
+                                  "period": {
+                                    "stringValue": "1T"
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "mapValue": {
+                                "fields": {
+                                  "period": {
+                                    "stringValue": "1T"
+                                  },
+                                  "type": {
+                                    "stringValue": "AMARILLA"
+                                  },
+                                  "minute": {
+                                    "stringValue": "39'"
+                                  },
+                                  "player": {
+                                    "stringValue": "#7 MANUEL CAIBE"
+                                  },
+                                  "isLocal": {
+                                    "booleanValue": false
+                                  },
+                                  "count": {
+                                    "integerValue": "1"
+                                  },
+                                  "team": {
+                                    "stringValue": "THE BABYS"
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "mapValue": {
+                                "fields": {
+                                  "count": {
+                                    "integerValue": "2"
+                                  },
+                                  "isLocal": {
+                                    "booleanValue": false
+                                  },
+                                  "team": {
+                                    "stringValue": "THE BABYS"
+                                  },
+                                  "player": {
+                                    "stringValue": "#9 CESAR FLORES"
+                                  },
+                                  "minute": {
+                                    "stringValue": "39'"
+                                  },
+                                  "period": {
+                                    "stringValue": "1T"
+                                  },
+                                  "type": {
+                                    "stringValue": "GOL"
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "mapValue": {
+                                "fields": {
+                                  "isLocal": {
+                                    "booleanValue": false
+                                  },
+                                  "period": {
+                                    "stringValue": "1T"
+                                  },
+                                  "type": {
+                                    "stringValue": "CAMBIO"
+                                  },
+                                  "player": {
+                                    "stringValue": "Entra #9 CESAR FLORES por #2"
+                                  },
+                                  "minute": {
+                                    "stringValue": "39'"
+                                  },
+                                  "team": {
+                                    "stringValue": "THE BABYS"
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "mapValue": {
+                                "fields": {
+                                  "type": {
+                                    "stringValue": "GOL"
+                                  },
+                                  "minute": {
+                                    "stringValue": "39'"
+                                  },
+                                  "player": {
+                                    "stringValue": "#10 SERGIO CHIMBO"
+                                  },
+                                  "count": {
+                                    "integerValue": "3"
+                                  },
+                                  "team": {
+                                    "stringValue": "THE BABYS"
+                                  },
+                                  "period": {
+                                    "stringValue": "1T"
+                                  },
+                                  "isLocal": {
+                                    "booleanValue": false
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "mapValue": {
+                                "fields": {
+                                  "type": {
+                                    "stringValue": "CAMBIO"
+                                  },
+                                  "player": {
+                                    "stringValue": "Entra #10 SERGIO CHIMBO por #3"
+                                  },
+                                  "minute": {
+                                    "stringValue": "39'"
+                                  },
+                                  "team": {
+                                    "stringValue": "THE BABYS"
+                                  },
+                                  "period": {
+                                    "stringValue": "1T"
+                                  },
+                                  "isLocal": {
+                                    "booleanValue": false
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "mapValue": {
+                                "fields": {
+                                  "minute": {
+                                    "stringValue": "39'"
+                                  },
+                                  "player": {
+                                    "stringValue": "#8 CRISTIAN RIVAS"
+                                  },
+                                  "type": {
+                                    "stringValue": "GOL"
+                                  },
+                                  "count": {
+                                    "integerValue": "2"
+                                  },
+                                  "team": {
+                                    "stringValue": "THE BABYS"
+                                  },
+                                  "period": {
+                                    "stringValue": "1T"
+                                  },
+                                  "isLocal": {
+                                    "booleanValue": false
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "mapValue": {
+                                "fields": {
+                                  "period": {
+                                    "stringValue": "1T"
+                                  },
+                                  "team": {
+                                    "stringValue": "THE BABYS"
+                                  },
+                                  "isLocal": {
+                                    "booleanValue": false
+                                  },
+                                  "type": {
+                                    "stringValue": "CAMBIO"
+                                  },
+                                  "minute": {
+                                    "stringValue": "39'"
+                                  },
+                                  "player": {
+                                    "stringValue": "Entra #8 CRISTIAN RIVAS por #2"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "period": {
+                        "stringValue": "1T"
+                      },
+                      "isLive": {
+                        "booleanValue": true
+                      },
+                      "lastUpdate": {
+                        "stringValue": "2026-12-13T00:47:10.559Z"
+                      },
+                      "scoreVisitor": {
+                        "integerValue": "8"
+                      }
+                    }
+                  }
+                },
+                "horaRealAsignada": {
+                  "stringValue": "18:00"
+                },
+                "driveFolderUrl": {
+                  "stringValue": "https://drive.google.com/drive/folders/1ggf7S9f_5v-o10fqoOx0YMFv54GA8blC"
+                },
+                "time": {
+                  "stringValue": "18:00"
+                },
+                "local": {
+                  "stringValue": "VIEJA GUARDIA"
+                },
+                "golesLocal": {
+                  "integerValue": "1"
+                },
+                "playersVisitor": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "goles": {
+                              "integerValue": "0"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "num": {
+                              "stringValue": "42"
+                            },
+                            "name": {
+                              "stringValue": "JUAN AGAMA"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "name": {
+                              "stringValue": "GERARDO CHICAIZA"
+                            },
+                            "num": {
+                              "stringValue": "30"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            },
+                            "goles": {
+                              "integerValue": "1"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "ta": {
+                              "integerValue": "1"
+                            },
+                            "goles": {
+                              "integerValue": "0"
+                            },
+                            "num": {
+                              "stringValue": "7"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "name": {
+                              "stringValue": "MANUEL CAIBE"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "goles": {
+                              "integerValue": "0"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            },
+                            "name": {
+                              "stringValue": "JOSÉ SOLANO"
+                            },
+                            "num": {
+                              "stringValue": "33"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "goles": {
+                              "integerValue": "2"
+                            },
+                            "name": {
+                              "stringValue": "CESAR FLORES"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "num": {
+                              "stringValue": "9"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "ta": {
+                              "integerValue": "0"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "goles": {
+                              "integerValue": "3"
+                            },
+                            "name": {
+                              "stringValue": "SERGIO CHIMBO"
+                            },
+                            "num": {
+                              "stringValue": "10"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "goles": {
+                              "integerValue": "2"
+                            },
+                            "name": {
+                              "stringValue": "CRISTIAN RIVAS"
+                            },
+                            "num": {
+                              "stringValue": "8"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "name": {
+                              "stringValue": "IVÁN MANTILLA"
+                            },
+                            "num": {
+                              "stringValue": "20"
+                            },
+                            "goles": {
+                              "integerValue": "0"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            },
+                            "num": {
+                              "stringValue": "4"
+                            },
+                            "goles": {
+                              "integerValue": "0"
+                            },
+                            "name": {
+                              "stringValue": "JOSÉ ESPINOSA"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "veedor": {
+                  "stringValue": "CHELSEA"
+                },
+                "etiqueta": {
+                  "stringValue": "1ra Vuelta (Fecha 11)"
+                },
+                "changesVisitor": {
+                  "arrayValue": {}
+                },
+                "vocalReport": {
+                  "mapValue": {
+                    "fields": {
+                      "capNoVisitor": {
+                        "stringValue": ""
+                      },
+                      "observations": {
+                        "stringValue": "Sin novedad "
+                      },
+                      "visitorChecks": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "booleanValue": true
+                            },
+                            {
+                              "booleanValue": true
+                            },
+                            {
+                              "booleanValue": true
+                            },
+                            {
+                              "booleanValue": false
+                            },
+                            {
+                              "booleanValue": true
+                            },
+                            {
+                              "booleanValue": false
+                            }
+                          ]
+                        }
+                      },
+                      "vocalSignature": {
+                        "stringValue": "Luis "
+                      },
+                      "vocalClub": {
+                        "stringValue": "Inter "
+                      },
+                      "capSignatureVisitor": {
+                        "stringValue": ""
+                      },
+                      "localTR": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            }
+                          ]
+                        }
+                      },
+                      "visitorTA": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "stringValue": "7"
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            }
+                          ]
+                        }
+                      },
+                      "localTA": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "stringValue": "33"
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            }
+                          ]
+                        }
+                      },
+                      "localChecks": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "booleanValue": true
+                            },
+                            {
+                              "booleanValue": true
+                            },
+                            {
+                              "booleanValue": true
+                            },
+                            {
+                              "booleanValue": false
+                            },
+                            {
+                              "booleanValue": true
+                            },
+                            {
+                              "booleanValue": false
+                            }
+                          ]
+                        }
+                      },
+                      "capSignatureLocal": {
+                        "stringValue": ""
+                      },
+                      "startTime": {
+                        "stringValue": "06:10"
+                      },
+                      "capNoLocal": {
+                        "stringValue": ""
+                      },
+                      "vocalName": {
+                        "stringValue": "José luis "
+                      },
+                      "visitorTR": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            },
+                            {
+                              "stringValue": ""
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "cancha": {
+                  "stringValue": "Liga Barrial Argelia Alta"
+                },
+                "lastUpdated": {
+                  "timestampValue": "2026-12-13T00:47:21.613Z"
+                },
+                "visitor": {
+                  "stringValue": "THE BABYS"
+                },
+                "playersLocal": {
+                  "arrayValue": {
+                    "values": [
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "name": {
+                              "stringValue": "SANDRO BURBANO"
+                            },
+                            "num": {
+                              "stringValue": "6"
+                            },
+                            "goles": {
+                              "integerValue": "0"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            },
+                            "num": {
+                              "stringValue": "22"
+                            },
+                            "name": {
+                              "stringValue": "LUIS MALLITAXI"
+                            },
+                            "goles": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "ta": {
+                              "integerValue": "1"
+                            },
+                            "num": {
+                              "stringValue": "33"
+                            },
+                            "name": {
+                              "stringValue": "JUAN TELLO"
+                            },
+                            "goles": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "goles": {
+                              "integerValue": "1"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            },
+                            "num": {
+                              "stringValue": "17"
+                            },
+                            "name": {
+                              "stringValue": "JAIME ABAD"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "goles": {
+                              "integerValue": "0"
+                            },
+                            "name": {
+                              "stringValue": "JAVIER SIMBA"
+                            },
+                            "num": {
+                              "stringValue": "25"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "name": {
+                              "stringValue": "LUIS VILLACIS"
+                            },
+                            "goles": {
+                              "integerValue": "0"
+                            },
+                            "num": {
+                              "stringValue": "4"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            },
+                            "num": {
+                              "stringValue": "9"
+                            },
+                            "name": {
+                              "stringValue": "JOSÉ YUGCHA"
+                            },
+                            "goles": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "mapValue": {
+                          "fields": {
+                            "name": {
+                              "stringValue": "LUIS TONATO"
+                            },
+                            "num": {
+                              "stringValue": "100"
+                            },
+                            "goles": {
+                              "integerValue": "0"
+                            },
+                            "tr": {
+                              "integerValue": "0"
+                            },
+                            "ta": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "date": {
+                  "stringValue": "2026-12-12"
+                },
+                "_fixId": {
+                  "stringValue": "masterNuevaEra2026"
+                },
+                "status": {
+                  "stringValue": "INVOICED"
+                },
+                "hora": {
+                  "stringValue": "18:00"
+                },
+                "vedorReport": {
+                  "mapValue": {
+                    "fields": {
+                      "nombre": {
+                        "stringValue": "Alexander Robayo "
+                      },
+                      "club": {
+                        "stringValue": "Chelsea "
+                      },
+                      "observaciones": {
+                        "stringValue": "Alexander Robayo"
+                      }
+                    }
+                  }
+                },
+                "fecha": {
+                  "stringValue": "Etapa 11"
+                },
+                "isRest": {
+                  "booleanValue": false
+                },
+                "driveFileUrl": {
+                  "stringValue": "https://drive.google.com/file/d/1dg6Ct1EUHZcdQk3_9GvhMY-Dm73R4sE1/view?usp=drivesdk"
+                },
+                "billingLocal": {
+                  "mapValue": {
+                    "fields": {
+                      "invoiceId": {
+                        "stringValue": "001-001-000000261"
+                      },
+                      "cem": {
+                        "doubleValue": 0.5
+                      },
+                      "matchId": {
+                        "stringValue": "masterNuevaEra2026_3_VIEJAGUARDIA_THEBABYS"
+                      },
+                      "category": {
+                        "stringValue": "MASTER"
+                      },
+                      "tr": {
+                        "mapValue": {
+                          "fields": {
+                            "val": {
+                              "integerValue": "1"
+                            },
+                            "count": {
+                              "integerValue": "0"
+                            },
+                            "players": {
+                              "arrayValue": {}
+                            }
+                          }
+                        }
+                      },
+                      "extras": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "mapValue": {
+                                "fields": {
+                                  "totalCuotas": {
+                                    "integerValue": "1"
+                                  },
+                                  "isFinanced": {
+                                    "booleanValue": false
+                                  },
+                                  "val": {
+                                    "doubleValue": 5.5
+                                  },
+                                  "cuotaActual": {
+                                    "integerValue": "1"
+                                  },
+                                  "baseDesc": {
+                                    "stringValue": "Factura 1-3"
+                                  },
+                                  "sanctionId": {
+                                    "stringValue": ""
+                                  },
+                                  "desc": {
+                                    "stringValue": "Factura 1-3"
+                                  },
+                                  "originalVal": {
+                                    "doubleValue": 5.5
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "timestamp": {
+                        "timestampValue": "2026-12-12T05:07:57.653Z"
+                      },
+                      "can": {
+                        "integerValue": "2"
+                      },
+                      "arb": {
+                        "integerValue": "9"
+                      },
+                      "total": {
+                        "integerValue": "17"
+                      },
+                      "isLocal": {
+                        "booleanValue": true
+                      },
+                      "whatsapp": {
+                        "stringValue": ""
+                      },
+                      "team": {
+                        "stringValue": "VIEJA GUARDIA"
+                      },
+                      "jornada": {
+                        "integerValue": "11"
+                      },
+                      "opponent": {
+                        "stringValue": "THE BABYS"
+                      },
+                      "championshipId": {
+                        "stringValue": "p7eMp1ciqd67iQCiA4JV"
+                      },
+                      "ta": {
+                        "mapValue": {
+                          "fields": {
+                            "players": {
+                              "arrayValue": {}
+                            },
+                            "count": {
+                              "integerValue": "0"
+                            },
+                            "val": {
+                              "doubleValue": 0.5
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "dia": {
+                  "stringValue": "Sábado"
+                },
+                "isFinalized": {
+                  "booleanValue": true
+                },
+                "matchId": {
+                  "stringValue": "masterNuevaEra2026_3_VIEJAGUARDIA_THEBABYS"
+                }
+              }
+            }
+          },
+          {
+            "mapValue": {
+              "fields": {
+                "_fixId": {
+                  "stringValue": "masterNuevaEra2026"
+                },
+                "_cat": {
+                  "stringValue": "MASTER"
+                },
+                "fechaRealAsignadaText": {
+                  "stringValue": "Domingo"
+                },
+                "status": {
+                  "stringValue": "INVOICED"
+                },
+                "isRest": {
+                  "booleanValue": false
+                },
+                "jornada": {
+                  "integerValue": "11"
+                },
+                "mesa": {
+                  "stringValue": "Mesa 1"
+                },
+                "tag": {
+                  "stringValue": "1ra Vuelta (Fecha 11)"
+                },
+                "veedorAsignado": {
+                  "stringValue": "AC LATINOS"
+                },
+                "vocalAsignado": {
+                  "stringValue": "AMAZONAS FC"
+                },
+                "cancha": {
+                  "stringValue": "Liga Barrial Argelia Alta"
+                },
+                "camerinoLocal": {
+                  "stringValue": "1"
+                },
+                "time": {
+                  "stringValue": "14:40"
+                },
+                "golesLocal": {
+                  "nullValue": null
+                },
+                "golesVisitor": {
+                  "nullValue": null
+                },
+                "fecha": {
+                  "stringValue": "Etapa 11"
+                },
+                "billingVisitor": {
+                  "mapValue": {
+                    "fields": {
+                      "championshipId": {
+                        "stringValue": "p7eMp1ciqd67iQCiA4JV"
+                      },
+                      "team": {
+                        "stringValue": "DNP FC"
+                      },
+                      "category": {
+                        "stringValue": "MASTER"
+                      },
+                      "cem": {
+                        "doubleValue": 0.5
+                      },
+                      "total": {
+                        "doubleValue": 16.5
+                      },
+                      "ta": {
+                        "mapValue": {
+                          "fields": {
+                            "val": {
+                              "doubleValue": 0.5
+                            },
+                            "players": {
+                              "arrayValue": {}
+                            },
+                            "count": {
+                              "integerValue": "0"
+                            }
+                          }
+                        }
+                      },
+                      "matchId": {
+                        "stringValue": "masterNuevaEra2026_4_PALMEIRAS_DNPFC"
+                      },
+                      "opponent": {
+                        "stringValue": "PALMEIRAS"
+                      },
+                      "isLocal": {
+                        "booleanValue": false
+                      },
+                      "extras": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "mapValue": {
+                                "fields": {
+                                  "desc": {
+                                    "stringValue": "Inscripción 2-3"
+                                  },
+                                  "totalCuotas": {
+                                    "integerValue": "1"
+                                  },
+                                  "sanctionId": {
+                                    "stringValue": ""
+                                  },
+                                  "baseDesc": {
+                                    "stringValue": "Inscripción 2-3"
+                                  },
+                                  "originalVal": {
+                                    "integerValue": "5"
+                                  },
+                                  "cuotaActual": {
+                                    "integerValue": "1"
+                                  },
+                                  "isFinanced": {
+                                    "booleanValue": false
+                                  },
+                                  "val": {
+                                    "integerValue": "5"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "timestamp": {
+                        "timestampValue": "2026-12-12T05:48:05.465Z"
+                      },
+                      "can": {
+                        "integerValue": "2"
+                      },
+                      "arb": {
+                        "integerValue": "9"
+                      },
+                      "invoiceId": {
+                        "stringValue": "001-001-000000274"
+                      },
+                      "jornada": {
+                        "integerValue": "11"
+                      },
+                      "whatsapp": {
+                        "stringValue": ""
+                      },
+                      "tr": {
+                        "mapValue": {
+                          "fields": {
+                            "count": {
+                              "integerValue": "0"
+                            },
+                            "players": {
+                              "arrayValue": {}
+                            },
+                            "val": {
+                              "integerValue": "1"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "vocal": {
+                  "stringValue": "AMAZONAS FC"
+                },
+                "dia": {
+                  "stringValue": "Domingo"
+                },
+                "veedor": {
+                  "stringValue": "AC LATINOS"
+                },
+                "visitor": {
+                  "stringValue": "DNP FC"
+                },
+                "billingLocal": {
+                  "mapValue": {
+                    "fields": {
+                      "ta": {
+                        "mapValue": {
+                          "fields": {
+                            "count": {
+                              "integerValue": "0"
+                            },
+                            "val": {
+                              "doubleValue": 0.5
+                            },
+                            "players": {
+                              "arrayValue": {}
+                            }
+                          }
+                        }
+                      },
+                      "team": {
+                        "stringValue": "PALMEIRAS"
+                      },
+                      "timestamp": {
+                        "timestampValue": "2026-12-12T05:46:51.503Z"
+                      },
+                      "category": {
+                        "stringValue": "MASTER"
+                      },
+                      "invoiceId": {
+                        "stringValue": "001-001-000000273"
+                      },
+                      "cem": {
+                        "doubleValue": 0.5
+                      },
+                      "matchId": {
+                        "stringValue": "masterNuevaEra2026_4_PALMEIRAS_DNPFC"
+                      },
+                      "opponent": {
+                        "stringValue": "DNP FC"
+                      },
+                      "isLocal": {
+                        "booleanValue": true
+                      },
+                      "extras": {
+                        "arrayValue": {
+                          "values": [
+                            {
+                              "mapValue": {
+                                "fields": {
+                                  "isFinanced": {
+                                    "booleanValue": false
+                                  },
+                                  "val": {
+                                    "doubleValue": 8.25
+                                  },
+                                  "totalCuotas": {
+                                    "integerValue": "1"
+                                  },
+                                  "sanctionId": {
+                                    "stringValue": ""
+                                  },
+                                  "cuotaActual": {
+                                    "integerValue": "1"
+                                  },
+                                  "desc": {
+                                    "stringValue": "Factura 1-2"
+                                  },
+                                  "originalVal": {
+                                    "doubleValue": 8.25
+                                  },
+                                  "baseDesc": {
+                                    "stringValue": "Factura 1-2"
+                                  }
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "championshipId": {
+                        "stringValue": "p7eMp1ciqd67iQCiA4JV"
+                      },
+                      "tr": {
+                        "mapValue": {
+                          "fields": {
+                            "count": {
+                              "integerValue": "0"
+                            },
+                            "val": {
+                              "integerValue": "1"
+                            },
+                            "players": {
+                              "arrayValue": {}
+                            }
+                          }
+                        }
+                      },
+                      "total": {
+                        "doubleValue": 19.75
+                      },
+                      "jornada": {
+                        "integerValue": "11"
+                      },
+                      "whatsapp": {
+                        "stringValue": ""
+                      },
+                      "can": {
+                        "integerValue": "2"
+                      },
+                      "arb": {
+                        "integerValue": "9"
+                      }
+                    }
+                  }
+                },
+                "isFinalized": {
+                  "booleanValue": false
+                },
+                "horaRealAsignada": {
+                  "stringValue": "14:40"
+                },
+                "camerinoVisitor": {
+                  "stringValue": "3"
+                },
+                "etiqueta": {
+                  "stringValue": "1ra Vuelta (Fecha 11)"
+                },
+                "hora": {
+                  "stringValue": "14:40"
+                },
+                "matchId": {
+                  "stringValue": "masterNuevaEra2026_4_PALMEIRAS_DNPFC"
+                },
+                "date": {
+                  "stringValue": "2026-12-13"
+                },
+                "local": {
+                  "stringValue": "PALMEIRAS"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "createdAt": {
+      "timestampValue": "2026-12-03T03:32:54.599Z"
+    },
+    "category": {
+      "stringValue": "MASTER"
+    }
+  },
+  "createTime": "2026-12-03T03:29:29.508775Z",
+  "updateTime": "2026-12-13T00:58:02.688362Z"
+}

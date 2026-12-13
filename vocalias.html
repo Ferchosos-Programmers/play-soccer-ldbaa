@@ -1349,8 +1349,8 @@
               meta.data.forEach((x) => {
                 if (isMatchProgrammed(x)) {
                   const j = parseInt(x.jornada) || 1;
-                  // Solo mostrar hasta la Jornada 11 oficial
-                  if (j >= 1 && j <= 11) {
+                  // Mostrar todas las jornadas oficialmente programadas (con fecha y horario válidos)
+                  if (j >= 1) {
                     jornadasProgramadas.add(j);
                     counts[j] = (counts[j] || 0) + 1;
                   }
