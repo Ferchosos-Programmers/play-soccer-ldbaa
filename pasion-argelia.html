@@ -378,6 +378,18 @@
             MASTER
           </button>
         </li>
+        <li class="nav-item" role="presentation">
+          <button
+            class="nav-link fw-bold"
+            id="campeones-tab"
+            data-category="CAMPEON CAMPEONES"
+            data-bs-toggle="pill"
+            type="button"
+            role="tab"
+          >
+            CAMPEÓN DE CAMPEONES
+          </button>
+        </li>
       </ul>
 
       <!-- Pestañas Principales (En Vivo & Resultados, Posiciones, Goleadores) -->
@@ -575,7 +587,8 @@
             .forEach((t) => t.classList.remove("active"));
           e.target.classList.add("active");
 
-          currentCategory = e.target.id.replace("-tab", "");
+          currentCategory =
+            e.target.dataset.category || e.target.id.replace("-tab", "");
           currentSelectedJornada = null; // Al cambiar categoría, mostrar la lista de jornadas de esa categoría
 
           renderLiveMatches();

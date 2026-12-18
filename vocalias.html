@@ -5048,7 +5048,13 @@
           .normalize("NFD")
           .replace(/[\u0300-\u036f]/g, "")
           .toUpperCase();
-        return catStr.includes("MASTER") && currentTeamPlayersList.length === 0;
+        return (
+          (catStr.includes("MASTER") ||
+            catStr.includes("CAMPEON") ||
+            catStr.includes("SUB 50") ||
+            catStr.includes("SUB50")) &&
+          currentTeamPlayersList.length === 0
+        );
       }
 
       window.confirmMasterDirectPlayer = function () {
@@ -5121,7 +5127,7 @@
             ${lastAddedMessage ? `<div class="alert alert-success py-2 px-3 mb-3 rounded-pill text-center fw-bold animate__animated animate__fadeIn" style="font-size:0.92rem; background: rgba(46,204,113,0.2); border: 1px solid #2ecc71; color:#2ecc71;"><i class="fas fa-check-circle me-1"></i> ${lastAddedMessage}</div>` : ""}
             <div class="p-3 p-md-4 rounded-4 border border-warning border-opacity-50" style="background: rgba(0,0,0,0.55);">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <span class="badge bg-warning text-dark fw-bold px-2.5 py-1 rounded-pill"><i class="fas fa-user-plus me-1"></i> REGISTRO DE JUGADOR (MASTER)</span>
+                    <span class="badge bg-warning text-dark fw-bold px-2.5 py-1 rounded-pill"><i class="fas fa-user-plus me-1"></i> REGISTRO DE JUGADOR (${currentTeamCategory || "MASTER"})</span>
                     <span class="badge bg-dark border border-secondary text-warning small">${currentTeamName}</span>
                 </div>
                 <div id="masterManualError" class="alert alert-danger py-2 px-3 mb-3 rounded-3 small fw-bold text-center d-none"></div>
